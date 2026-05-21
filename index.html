@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Макроэкономика — Интерактивный учебник</title>
+
+<!-- KaTeX (offline-friendly via CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\\\(',right:'\\\\)',display:false},{left:'\\\\[',right:'\\\\]',display:true}],throwOnError:false});"></script>
+
+<!-- Google Fonts: Inter + EB Garamond + JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ДИЗАЙН-СИСТЕМА: переменные тем
+   ============================================================ */
+:root{
+  --bg: #fbfaf7;
+  --bg-elev: #ffffff;
+  --bg-soft: #f3efe7;
+  --text: #1a1a1a;
+  --text-soft: #4a4a4a;
+  --text-muted: #7a7a7a;
+  --accent: #8b1e3f;          /* академический бордовый */
+  --accent-2: #1f4e79;        /* академический синий */
+  --accent-3: #b07d2f;        /* охра */
+  --accent-soft: #f5e9ed;
+  --border: #e6dfd1;
+  --border-strong: #c9bfa9;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --serif: 'EB Garamond', 'Georgia', 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
+
+  --formula-bg: linear-gradient(180deg, #fffdf7 0%, #fbf6e8 100%);
+  --formula-border: #e6d8a8;
+
+  --important-bg: #fff7ec;
+  --important-border: #d8a85a;
+  --exam-bg: #eef5ff;
+  --exam-border: #6e9ed4;
+  --remember-bg: #ecf8ee;
+  --remember-border: #6abf7a;
+  --error-bg: #fdecec;
+  --error-border: #d97a7a;
+}
+[data-theme="dark"]{
+  --bg: #14161a;
+  --bg-elev: #1c1f25;
+  --bg-soft: #23272f;
+  --text: #ebe6dc;
+  --text-soft: #c5bfb2;
+  --text-muted: #8d8779;
+  --accent: #d96e8f;
+  --accent-2: #6fb0e6;
+  --accent-3: #d8b35c;
+  --accent-soft: #2a1e23;
+  --border: #2c313a;
+  --border-strong: #3f4654;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.55);
+  --formula-bg: linear-gradient(180deg, #21232a 0%, #2a2620 100%);
+  --formula-border: #5a4a26;
+  --important-bg: #2c2317;
+  --important-border: #b88840;
+  --exam-bg: #1a2433;
+  --exam-border: #4d80b3;
+  --remember-bg: #1b2a1f;
+  --remember-border: #4a9a5a;
+  --error-bg: #2c1717;
+  --error-border: #b35a5a;
+}
+
+/* ============================================================
+   БАЗА
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  font-size:16px;
+  transition:background .25s ease, color .25s ease;
+}
+::selection{background:var(--accent-soft);color:var(--accent)}
+
+/* ============================================================
+   ТИПОГРАФИКА
+   ============================================================ */
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--text);
+  line-height:1.25;
+  margin:0 0 .5em;
+}
+h1{font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:700}
+h2{font-size:clamp(1.5rem,2.4vw,2.05rem);border-bottom:1px solid var(--border);padding-bottom:.4em;margin-top:.4em}
+h3{font-size:1.3rem;color:var(--accent-2)}
+h4{font-size:1.1rem;color:var(--accent);font-family:var(--sans);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+p{margin:.5em 0 1em;color:var(--text-soft)}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+code,kbd{font-family:var(--mono);font-size:.92em;background:var(--bg-soft);padding:.1em .35em;border-radius:4px}
+
+/* ============================================================
+   ЛЕЙАУТ
+   ============================================================ */
+.app{
+  display:grid;
+  grid-template-columns: 320px minmax(0,1fr);
+  min-height:100vh;
+}
+.sidebar{
+  position:sticky; top:0; align-self:start;
+  height:100vh;
+  background:var(--bg-elev);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  padding:1.5rem 1.2rem;
+  z-index:10;
+}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:3px}
+.sidebar h2{
+  font-family:var(--serif);
+  font-size:1.4rem;
+  border:none;
+  margin:0 0 .25rem;
+  color:var(--accent);
+}
+.sidebar .subtitle{
+  font-size:.78rem;letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-bottom:1.2rem;
+  font-weight:600;
+}
+.toolbar{
+  display:flex; gap:.5rem; align-items:center;
+  margin-bottom:1rem;
+}
+.search{
+  flex:1; position:relative;
+}
+.search input{
+  width:100%;
+  padding:.55rem .8rem .55rem 2rem;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:var(--radius-sm);
+  font-family:var(--sans);
+  font-size:.9rem;
+  outline:none;
+  transition:border-color .2s;
+}
+.search input:focus{border-color:var(--accent-2)}
+.search::before{
+  content:""; position:absolute; left:.6rem; top:50%;
+  width:14px;height:14px; transform:translateY(-50%);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a7a7a' stroke-width='2'><circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/></svg>");
+  background-size:contain; background-repeat:no-repeat;
+}
+.icon-btn{
+  width:36px;height:36px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text-soft);
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:all .2s;
+  font-size:1.05rem;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.nav{margin-top:.6rem}
+.nav-group{margin-bottom:1.1rem}
+.nav-group-title{
+  font-size:.7rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  font-weight:700;
+  padding:0 .25rem .35rem;
+  border-bottom:1px dashed var(--border);
+  margin-bottom:.4rem;
+}
+.nav a{
+  display:flex; align-items:center; gap:.55rem;
+  padding:.42rem .55rem;
+  color:var(--text-soft);
+  font-size:.9rem;
+  border-radius:6px;
+  border-left:2px solid transparent;
+  transition:all .15s;
+  text-decoration:none;
+}
+.nav a:hover{background:var(--bg-soft); color:var(--accent); border-left-color:var(--accent)}
+.nav a.active{background:var(--accent-soft); color:var(--accent); border-left-color:var(--accent); font-weight:600}
+.nav a .num{
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--text-muted);
+  min-width:2.2em;
+}
+
+/* ============================================================
+   КОНТЕНТ
+   ============================================================ */
+.content{
+  padding:3rem clamp(1rem,4vw,3.5rem);
+  max-width:1100px;
+  margin:0 auto;
+  width:100%;
+}
+.hero{
+  background:linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-soft) 100%);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2.5rem 2rem;
+  margin-bottom:2.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"∑"; position:absolute; right:1.2rem; bottom:-1.2rem;
+  font-family:var(--serif);
+  font-size:14rem; line-height:1;
+  color:var(--accent); opacity:.07; font-weight:700;
+}
+.hero h1{margin-top:0;color:var(--accent)}
+.hero p{font-size:1.05rem;max-width:60ch}
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;
+}
+.tag{
+  font-size:.72rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-weight:600;
+  background:var(--bg-elev);
+  color:var(--accent-2);
+  border:1px solid var(--border);
+  padding:.3em .7em;
+  border-radius:99px;
+}
+
+/* Карточка темы */
+.topic{
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.8rem 2rem;
+  margin-bottom:1.6rem;
+  box-shadow:var(--shadow);
+  transition:transform .2s ease, box-shadow .2s ease;
+  scroll-margin-top:1rem;
+}
+.topic:hover{transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,0,0,.08), 0 16px 40px rgba(0,0,0,.07)}
+.topic-head{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:1rem; cursor:pointer;
+}
+.topic-head h3{margin:0;flex:1;font-size:1.4rem}
+.topic-head .badge{
+  font-family:var(--mono);font-size:.72rem;
+  color:var(--accent-3);
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  padding:.2em .55em;border-radius:6px;
+  white-space:nowrap;
+}
+.topic .toggle{
+  background:none;border:none;cursor:pointer;
+  font-size:1.2rem; color:var(--text-muted);
+  transition:transform .25s;
+  padding:0 .25rem;
+}
+.topic.collapsed .toggle{transform:rotate(-90deg)}
+.topic.collapsed .topic-body{display:none}
+.topic-body{margin-top:1rem; animation: fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Внутренние блоки */
+.def{
+  border-left:3px solid var(--accent-2);
+  background:var(--bg-soft);
+  padding:.9rem 1.1rem;
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  margin:1rem 0;
+}
+.def b{color:var(--accent-2)}
+
+/* Формула */
+.formula{
+  background:var(--formula-bg);
+  border:1px solid var(--formula-border);
+  border-radius:var(--radius-sm);
+  padding:1.1rem 1.2rem;
+  margin:1rem 0;
+  position:relative;
+  overflow-x:auto;
+}
+.formula::before{
+  content:"f(x)";
+  position:absolute; top:.45rem; right:.7rem;
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--accent-3); opacity:.7; letter-spacing:.05em;
+}
+.formula .where{
+  margin-top:.7rem;
+  padding-top:.6rem;
+  border-top:1px dashed var(--formula-border);
+  font-size:.92rem;
+  color:var(--text-soft);
+}
+.formula .where ul{margin:.3rem 0 0;padding-left:1.2rem}
+.formula .where li{margin:.15em 0}
+.formula .where code{background:transparent;color:var(--accent);font-weight:600}
+
+/* Колл-аут блоки */
+.callout{
+  border-left:4px solid;
+  padding:.9rem 1.1rem;
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  margin:1rem 0;
+  font-size:.96rem;
+}
+.callout .label{
+  font-weight:700;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  display:inline-flex; gap:.4em; align-items:center;
+  margin-bottom:.35rem;
+}
+.callout.important{background:var(--important-bg);border-color:var(--important-border)}
+.callout.important .label{color:#b07d2f}
+.callout.exam{background:var(--exam-bg);border-color:var(--exam-border)}
+.callout.exam .label{color:var(--accent-2)}
+.callout.remember{background:var(--remember-bg);border-color:var(--remember-border)}
+.callout.remember .label{color:#3a8245}
+.callout.error{background:var(--error-bg);border-color:var(--error-border)}
+.callout.error .label{color:#a64242}
+
+/* Шаги/нумерация */
+.steps{counter-reset:step;list-style:none;padding-left:0;margin:1rem 0}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:.6rem .8rem .6rem 2.6rem;
+  background:var(--bg-soft);
+  border-radius:var(--radius-sm);
+  margin-bottom:.5rem;
+}
+.steps li::before{
+  content:counter(step);
+  position:absolute; left:.7rem; top:.55rem;
+  width:1.5rem; height:1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent); color:#fff;
+  border-radius:50%;
+  font-family:var(--mono);font-size:.78rem;font-weight:700;
+}
+
+/* Таблицы */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1rem 0;
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  font-size:.94rem;
+}
+th,td{padding:.6rem .85rem;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--bg-soft);font-weight:600;color:var(--accent);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg-soft)}
+
+/* SVG графики */
+.figure{
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:1rem;
+  margin:1.2rem 0;
+  text-align:center;
+}
+.figure svg{max-width:100%;height:auto}
+.figure .caption{
+  font-size:.85rem;color:var(--text-muted);
+  font-style:italic; margin-top:.4rem;
+}
+[data-theme="dark"] .figure svg .axis,
+[data-theme="dark"] .figure svg .axis-text{stroke:var(--text-soft);fill:var(--text-soft)}
+
+/* Краткий итог */
+.summary{
+  background:linear-gradient(180deg,var(--accent-soft) 0%, var(--bg-soft) 100%);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:1.1rem 1.2rem;
+  margin-top:1.2rem;
+}
+.summary h4{margin-top:0;color:var(--accent)}
+
+/* Сетка для grid-карточек */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:.8rem;
+  margin:1rem 0;
+}
+.mini{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:.8rem 1rem;
+  font-size:.94rem;
+  transition:all .2s;
+}
+.mini:hover{border-color:var(--accent);transform:translateY(-1px)}
+.mini b{color:var(--accent)}
+
+/* Кнопка наверх */
+.to-top{
+  position:fixed; bottom:1.5rem; right:1.5rem;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent); color:#fff;
+  border:none; cursor:pointer;
+  font-size:1.1rem; font-weight:700;
+  display:none;
+  box-shadow:0 6px 20px rgba(139,30,63,.35);
+  transition:all .25s;
+  z-index:50;
+}
+.to-top:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(139,30,63,.5)}
+.to-top.show{display:flex;align-items:center;justify-content:center}
+
+/* Мобильное меню */
+.menu-btn{
+  display:none;
+  position:fixed; top:1rem; left:1rem; z-index:30;
+  background:var(--bg-elev); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:.5rem .7rem;
+  cursor:pointer; color:var(--text);
+}
+
+/* Адаптив */
+@media (max-width: 960px){
+  .app{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed; top:0; left:0; width:300px; max-width:85vw;
+    transform:translateX(-105%);
+    transition:transform .25s;
+    box-shadow:0 0 40px rgba(0,0,0,.2);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:block}
+  .content{padding:4rem 1.1rem 2rem}
+  .topic{padding:1.3rem 1.2rem}
+  .hero{padding:1.6rem 1.3rem}
+}
+
+/* Печать */
+@media print{
+  .sidebar,.menu-btn,.to-top,.toolbar{display:none}
+  .app{grid-template-columns:1fr}
+  .topic{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  body{background:#fff;color:#000}
+}
+
+/* Скрытие для поиска */
+.topic.hidden{display:none}
+.section.hidden{display:none}
+
+/* Заголовок раздела */
+.section-title{
+  margin:2.5rem 0 1.2rem;
+  padding:.8rem 1.2rem;
+  background:linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color:#fff;
+  border-radius:var(--radius-sm);
+  font-family:var(--serif);
+  font-size:1.5rem;
+  font-weight:600;
+  scroll-margin-top:1rem;
+  display:flex; align-items:center; gap:.7rem;
+  box-shadow:var(--shadow);
+}
+.section-title .ico{
+  width:32px;height:32px;
+  background:rgba(255,255,255,.18);
+  border-radius:8px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-weight:700;
+  font-size:.95rem;
+}
+
+/* Подсветка результатов поиска */
+mark{background:var(--accent-3);color:#fff;padding:0 .15em;border-radius:3px}
+
+/* Список двух колонок */
+.two-col{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1rem; margin:1rem 0;
+}
+@media (max-width:720px){.two-col{grid-template-columns:1fr}}
+
+/* Сравнительные карточки */
+.compare{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1rem;
+}
+.compare > div{
+  padding:1rem; border-radius:var(--radius-sm);
+  border:1px solid var(--border); background:var(--bg-soft);
+}
+.compare h4{margin-top:0}
+@media (max-width:720px){.compare{grid-template-columns:1fr}}
+
+/* Подпись формулы */
+.fname{
+  display:inline-block;
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--accent);text-transform:uppercase;
+  letter-spacing:.12em;
+  background:var(--accent-soft);
+  padding:.15em .55em; border-radius:4px;
+  margin-bottom:.35rem;
+}
+
+
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Меню">☰ Меню</button>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <h2>Макроэкономика</h2>
+    <div class="subtitle">Интерактивный учебник</div>
+
+    <div class="toolbar">
+      <div class="search">
+        <input id="searchInput" type="text" placeholder="Поиск по темам…" aria-label="Поиск">
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Тема">◐</button>
+      <button class="icon-btn" id="collapseAll" title="Свернуть/развернуть все" aria-label="Свернуть">⇅</button>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group">
+        <div class="nav-group-title">I. ВВП и нац. счета</div>
+        <a href="#s1"><span class="num">1.0</span> Введение в ВВП</a>
+        <a href="#t-gdp"><span class="num">1.1</span> ВВП — определение</a>
+        <a href="#t-gdp-elem"><span class="num">1.2</span> Структурные элементы ВВП</a>
+        <a href="#t-gdp-exp"><span class="num">1.3</span> ВВП по расходам</a>
+        <a href="#t-gdp-inc"><span class="num">1.4</span> ВВП по доходам</a>
+        <a href="#t-gdp-va"><span class="num">1.5</span> ВВП по добавленной стоимости</a>
+        <a href="#t-gdp-real"><span class="num">1.6</span> Номинальный и реальный ВВП</a>
+        <a href="#t-nvp"><span class="num">1.7</span> Чистый ВВП</a>
+        <a href="#t-gni"><span class="num">1.8</span> ВНД и ВВП vs ВНД</a>
+        <a href="#t-nfi"><span class="num">1.9</span> Чистый факторный доход</a>
+        <a href="#t-ni"><span class="num">1.10</span> Национальный доход</a>
+        <a href="#t-pi"><span class="num">1.11</span> Личный доход</a>
+        <a href="#t-pdi"><span class="num">1.12</span> Личный располагаемый доход</a>
+        <a href="#t-potential"><span class="num">1.13</span> Полная занятость, потенциальный ВВП</a>
+        <a href="#t-gap"><span class="num">1.14</span> Отклонение факт. ВВП от потенц.</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">II. Цены и инфляция</div>
+        <a href="#t-cpi"><span class="num">2.1</span> CPI</a>
+        <a href="#t-deflator"><span class="num">2.2</span> Дефлятор ВВП</a>
+        <a href="#t-cpi-vs-def"><span class="num">2.3</span> CPI vs дефлятор</a>
+        <a href="#t-laspeyres"><span class="num">2.4</span> Ласпейрес и Пааше</a>
+        <a href="#t-fisher"><span class="num">2.5</span> Индекс Фишера</a>
+        <a href="#t-inflation"><span class="num">2.6</span> Инфляция и виды</a>
+        <a href="#t-inflation-rate"><span class="num">2.7</span> Уровень инфляции</a>
+        <a href="#t-fisher-eq"><span class="num">2.8</span> Уравнение Фишера</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">III. Безработица</div>
+        <a href="#t-unemp"><span class="num">3.1</span> Безработица. Раб. сила</a>
+        <a href="#t-unemp-types"><span class="num">3.2</span> Виды безработицы</a>
+        <a href="#t-okun"><span class="num">3.3</span> Закон Оукена</a>
+        <a href="#t-phillips"><span class="num">3.4</span> Кривая Филлипса</a>
+        <a href="#t-infl-unemp"><span class="num">3.5</span> Инфляция и безработица</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">IV. Циклы и разрывы</div>
+        <a href="#t-cycle"><span class="num">4.1</span> Стадии экономического цикла</a>
+        <a href="#t-rec-gap"><span class="num">4.2</span> Рецессионный разрыв</a>
+        <a href="#t-infl-gap"><span class="num">4.3</span> Инфляционный разрыв</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">V. AD-AS</div>
+        <a href="#t-ad"><span class="num">5.1</span> Совокупный спрос (AD)</a>
+        <a href="#t-as"><span class="num">5.2</span> Совокупное предложение (AS)</a>
+        <a href="#t-as-keynes"><span class="num">5.3</span> Кейнсианская AS</a>
+        <a href="#t-ad-as-nonprice"><span class="num">5.4</span> Неценовые факторы AD/AS</a>
+        <a href="#t-sr-eq"><span class="num">5.5</span> Краткосрочное равновесие</a>
+        <a href="#t-lr-eq"><span class="num">5.6</span> Долгосрочное равновесие</a>
+        <a href="#t-sr-lr"><span class="num">5.7</span> Переход SR → LR</a>
+        <a href="#t-equilibrium"><span class="num">5.8</span> Макроэкономическое равновесие</a>
+        <a href="#t-demand-shock"><span class="num">5.9</span> Шок спроса</a>
+        <a href="#t-supply-shock"><span class="num">5.10</span> Шок предложения</a>
+        <a href="#t-factors-1"><span class="num">5.11</span> Факторы (налоги, M)</a>
+        <a href="#t-factors-2"><span class="num">5.12</span> Факторы (ставка, технологии)</a>
+        <a href="#t-ad-as-cross"><span class="num">5.13</span> AD-AS и кейнс. крест</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">VI. Кейнсианский крест</div>
+        <a href="#t-keynes-eq"><span class="num">6.1</span> Условия равновесия Кейнса</a>
+        <a href="#t-cons"><span class="num">6.2</span> Функция потребления</a>
+        <a href="#t-save"><span class="num">6.3</span> Функция сбережения</a>
+        <a href="#t-mpc"><span class="num">6.4</span> MPC и APC</a>
+        <a href="#t-mps"><span class="num">6.5</span> MPS и APS</a>
+        <a href="#t-inv"><span class="num">6.6</span> Функция инвестиций</a>
+        <a href="#t-nx"><span class="num">6.7</span> Функция чистого экспорта</a>
+        <a href="#t-autonom"><span class="num">6.8</span> Автономные расходы</a>
+        <a href="#t-ad-keynes"><span class="num">6.9</span> Структура AD у Кейнса</a>
+        <a href="#t-planned"><span class="num">6.10</span> Планируемые vs фактические</a>
+        <a href="#t-mult-aut"><span class="num">6.11</span> Мультипликатор автоном. расх.</a>
+        <a href="#t-mult-tax"><span class="num">6.12</span> Мульт. Кейнса с налогами</a>
+        <a href="#t-mult-g"><span class="num">6.13</span> Мульт. гос. расходов</a>
+        <a href="#t-mult-t"><span class="num">6.14</span> Налоговый мультипликатор</a>
+        <a href="#t-paradox"><span class="num">6.15</span> Парадокс бережливости</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">VII. Деньги и банки</div>
+        <a href="#t-magg"><span class="num">7.1</span> Денежные агрегаты</a>
+        <a href="#t-mb"><span class="num">7.2</span> Монетарная база vs денежная масса</a>
+        <a href="#t-md"><span class="num">7.3</span> Спрос на деньги</a>
+        <a href="#t-md-fact"><span class="num">7.4</span> Факторы спроса на деньги</a>
+        <a href="#t-ms"><span class="num">7.5</span> Модель денежного предложения</a>
+        <a href="#t-money-eq"><span class="num">7.6</span> Равновесие на денежном рынке</a>
+        <a href="#t-banks"><span class="num">7.7</span> Банковская система</a>
+        <a href="#t-cb-tasks"><span class="num">7.8</span> Задачи ЦБ и КБ</a>
+        <a href="#t-reserves"><span class="num">7.9</span> Банковские резервы</a>
+        <a href="#t-bm"><span class="num">7.10</span> Банковский и денежный мультипликаторы</a>
+        <a href="#t-credit"><span class="num">7.11</span> Кредитная мультипликация</a>
+        <a href="#t-mm-effect"><span class="num">7.12</span> Влияние ден. мульт. на M</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">VIII. Монетарная политика</div>
+        <a href="#t-mp-goals"><span class="num">8.1</span> Цели и инструменты МП</a>
+        <a href="#t-mp-tools"><span class="num">8.2</span> Инструменты денежной политики</a>
+        <a href="#t-mp-types"><span class="num">8.3</span> Виды монетарной политики</a>
+        <a href="#t-mp-trans"><span class="num">8.4</span> Передаточный механизм</a>
+        <a href="#t-mp-targets"><span class="num">8.5</span> Конечные и промеж. цели</a>
+        <a href="#t-mp-flex"><span class="num">8.6</span> Гибкая и жесткая МП</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">IX. Фискальная политика</div>
+        <a href="#t-fp-goals"><span class="num">9.1</span> Цели бюджетно-нал. политики</a>
+        <a href="#t-fp-disc"><span class="num">9.2</span> Дискреционная фискальная политика</a>
+        <a href="#t-fp-auto"><span class="num">9.3</span> Недискреционная (автостаб.)</a>
+        <a href="#t-fp-exp"><span class="num">9.4</span> Стимулирующая (экспансия)</a>
+        <a href="#t-fp-rest"><span class="num">9.5</span> Сдерживающая (рестрикция)</a>
+        <a href="#t-budget"><span class="num">9.6</span> Гос. бюджет. Деф./профицит</a>
+        <a href="#t-budget-deficit"><span class="num">9.7</span> Виды бюджетного дефицита</a>
+        <a href="#t-cyc-def"><span class="num">9.8</span> Циклический дефицит</a>
+        <a href="#t-str-def"><span class="num">9.9</span> Структурный дефицит</a>
+        <a href="#t-fin-def"><span class="num">9.10</span> Финансирование дефицита. Сеньораж</a>
+        <a href="#t-debt"><span class="num">9.11</span> Внешний долг</a>
+        <a href="#t-laffer"><span class="num">9.12</span> Кривая Лаффера</a>
+        <a href="#t-tanzi"><span class="num">9.13</span> Эффект Оливера-Танзи</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">X. IS-LM</div>
+        <a href="#t-islm"><span class="num">10.1</span> Модель IS-LM. Значение</a>
+        <a href="#t-islm-vars"><span class="num">10.2</span> Переменные и уравнения</a>
+        <a href="#t-is"><span class="num">10.3</span> Кривая IS</a>
+        <a href="#t-is-slope"><span class="num">10.4</span> Наклон и сдвиги IS</a>
+        <a href="#t-is-sens"><span class="num">10.5</span> Чувствительность инвестиций</a>
+        <a href="#t-lm"><span class="num">10.6</span> Кривая LM</a>
+        <a href="#t-lm-slope"><span class="num">10.7</span> Наклон и сдвиги LM</a>
+        <a href="#t-lm-sens"><span class="num">10.8</span> Чувств. спроса на деньги</a>
+        <a href="#t-islm-eq"><span class="num">10.9</span> Равновесие IS-LM</a>
+        <a href="#t-islm-fp-exp"><span class="num">10.10</span> Стим. фиск. политика IS-LM</a>
+        <a href="#t-islm-fp-rest"><span class="num">10.11</span> Сдерж. фиск. политика IS-LM</a>
+        <a href="#t-islm-mp-exp"><span class="num">10.12</span> Стим. мон. политика IS-LM</a>
+        <a href="#t-islm-mp-rest"><span class="num">10.13</span> Сдерж. мон. политика IS-LM</a>
+        <a href="#t-fp-eff"><span class="num">10.14</span> Эффективность фиск. в IS-LM</a>
+        <a href="#t-mp-eff"><span class="num">10.15</span> Эффективность мон. в IS-LM</a>
+        <a href="#t-crowding"><span class="num">10.16</span> Эффект вытеснения</a>
+        <a href="#t-liq-trap"><span class="num">10.17</span> Ликвидная ловушка</a>
+        <a href="#t-inv-trap"><span class="num">10.18</span> Инвестиционная ловушка</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">XI. Экономический рост</div>
+        <a href="#t-growth"><span class="num">11.1</span> Сущность и факторы роста</a>
+        <a href="#t-growth-types"><span class="num">11.2</span> Экстенсивный и интенсивный</a>
+        <a href="#t-growth-stim"><span class="num">11.3</span> Методы стимулирования</a>
+        <a href="#t-solow"><span class="num">11.4</span> Модель Солоу — основы</a>
+        <a href="#t-solow-k"><span class="num">11.5</span> Устойчивый k*</a>
+        <a href="#t-solow-s"><span class="num">11.6</span> Изменение нормы сбережений</a>
+        <a href="#t-solow-n"><span class="num">11.7</span> Рост населения</a>
+        <a href="#t-solow-g"><span class="num">11.8</span> Технологический прогресс</a>
+        <a href="#t-solow-yic"><span class="num">11.9</span> Y, I, C в Солоу</a>
+        <a href="#t-phelps"><span class="num">11.10</span> Золотое правило Фелпса</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">XII. Платежный баланс</div>
+        <a href="#t-bop"><span class="num">12.1</span> Состав платежного баланса</a>
+        <a href="#t-bop-double"><span class="num">12.2</span> Двойная запись</a>
+        <a href="#t-current"><span class="num">12.3</span> Счет текущих операций</a>
+        <a href="#t-capital"><span class="num">12.4</span> Счет капитальных и фин. оп.</a>
+        <a href="#t-bop-link"><span class="num">12.5</span> Взаимосвязь счетов</a>
+        <a href="#t-bop-fin"><span class="num">12.6</span> Финансирование счета тек. оп.</a>
+        <a href="#t-zvr"><span class="num">12.7</span> Изменение ЗВР</a>
+        <a href="#t-bop-defp"><span class="num">12.8</span> Дефицит и сальдо</a>
+        <a href="#t-bop-defs"><span class="num">12.9</span> Активный и пассивный</a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <main class="content" id="content">
+
+    <header class="hero">
+      <h1>Макроэкономика</h1>
+      <p>Полный интерактивный сборник: теория, формулы, графики, объяснения. Подготовлен по экзаменационному списку (~120 тем). Используйте поиск, навигацию и сворачивание блоков.</p>
+      <div class="meta">
+        <span class="tag">100+ тем</span>
+        <span class="tag">KaTeX-формулы</span>
+        <span class="tag">SVG-графики</span>
+        <span class="tag">Поиск</span>
+        <span class="tag">Тёмная тема</span>
+      </div>
+    </header>
+
+    <div id="sections">
+
+<!-- ===================== РАЗДЕЛ I — ВВП И НАЦИОНАЛЬНЫЕ СЧЕТА ===================== -->
+<section class="section" id="s1">
+  <h2 class="section-title"><span class="ico">I</span> ВВП и национальные счета</h2>
+
+  <!-- 1.1 ВВП -->
+  <article class="topic" id="t-gdp" data-keys="ввп gdp валовой внутренний продукт определение формула">
+    <div class="topic-head">
+      <h3>1.1 Валовой внутренний продукт (ВВП): определение и формула</h3>
+      <span class="badge">GDP</span>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="topic-body">
+      <div class="def"><b>Определение.</b> ВВП (Gross Domestic Product) — рыночная стоимость всех конечных товаров и услуг, произведённых на территории страны за определённый период (обычно год), независимо от национальной принадлежности факторов производства.</div>
+
+      <h4>Простыми словами</h4>
+      <p>Если просуммировать стоимость всего, что производят на территории страны (только конечные блага, без двойного счёта), — получим ВВП. Это «производственная мощность» страны за период.</p>
+
+      <h4>Экономический смысл</h4>
+      <p>ВВП измеряет масштаб экономики, позволяет сравнивать страны и отслеживать динамику деловой активности. Является базой для большинства макропоказателей (рост, дефлятор, налог. нагрузка, госдолг к ВВП и т.д.).</p>
+
+      <div class="formula">
+        <span class="fname">Базовая формула — по расходам</span>
+        $$Y \;=\; C + I + G + NX$$
+        <div class="where"><b>Где:</b>
+          <ul>
+            <li><code>Y</code> — ВВП (объём выпуска);</li>
+            <li><code>C</code> — потребительские расходы домохозяйств;</li>
+            <li><code>I</code> — валовые частные инвестиции;</li>
+            <li><code>G</code> — государственные закупки товаров и услуг;</li>
+            <li><code>NX = Ex − Im</code> — чистый экспорт.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Три способа измерения (тождество)</h4>
+      <div class="formula">
+        $$\underbrace{\text{ВВП}_{\text{по расходам}}}_{C+I+G+NX} \;=\; \underbrace{\text{ВВП}_{\text{по доходам}}}_{w+r+R+\pi+T_{\text{косв}}+A} \;=\; \underbrace{\text{ВВП}_{\text{по доб. ст-ти}}}_{\sum VA_i}$$
+      </div>
+
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Учитываются только <b>конечные</b> товары/услуги и только <b>в текущем периоде</b>. Промежуточная продукция, перепродажи и трансферты в ВВП не входят.
+      </div>
+
+      <h4>Практический пример</h4>
+      <p>Дано: C = 600, I = 200, G = 250, Ex = 150, Im = 100. Тогда NX = 50, и Y = 600 + 200 + 250 + 50 = <b>1100</b> ден. ед.</p>
+
+      <div class="callout error"><div class="label">⚠ Типичные ошибки</div>
+        <ul style="margin:.3em 0 0;padding-left:1.2em">
+          <li>Считают перепродажу б/у автомобилей в ВВП — нельзя.</li>
+          <li>Включают трансферты (пенсии, пособия) в G — они не часть G.</li>
+          <li>Путают валовые и чистые инвестиции.</li>
+        </ul>
+      </div>
+
+      <div class="summary">
+        <h4>Краткий итог</h4>
+        <p>ВВП — итоговая стоимость конечной продукции на территории страны. Считается тремя способами, дающими тождественный результат. База — формула Y = C + I + G + NX.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.2 Структурные элементы ВВП -->
+  <article class="topic" id="t-gdp-elem" data-keys="структурные элементы ввп c i g nx потребление инвестиции">
+    <div class="topic-head"><h3>1.2 Структурные элементы ВВП</h3><span class="badge">C, I, G, NX</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Структурные элементы ВВП</b> — компоненты совокупных расходов в формуле <code>Y = C + I + G + NX</code>: потребление, инвестиции, государственные закупки и чистый экспорт.</div>
+
+      <table>
+        <tr><th>Элемент</th><th>Что включает</th><th>Что НЕ включает</th></tr>
+        <tr><td><b>C</b> — потребление</td><td>Товары длит. пользования, недлит. пользования, услуги</td><td>Покупка жилья (это I)</td></tr>
+        <tr><td><b>I</b> — валовые инвестиции</td><td>Основной капитал фирм, жилищное строительство, изменение запасов</td><td>Финансовые инвестиции (акции, облигации)</td></tr>
+        <tr><td><b>G</b> — гос. закупки</td><td>Зарплаты госслужащим, оборона, инфраструктура</td><td>Трансферты (пенсии, пособия)</td></tr>
+        <tr><td><b>NX</b> — чистый экспорт</td><td>Ex − Im</td><td>—</td></tr>
+      </table>
+
+      <div class="formula">
+        $$I \;=\; I_{\text{осн.\ кап.}} + I_{\text{жилье}} + \Delta\,Inv$$
+        <div class="where">где <code>ΔInv</code> — изменение товарно-материальных запасов.</div>
+      </div>
+
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        В формулу <code>G</code> входят <b>только покупки</b> товаров и услуг государством. Трансферты (пенсии, стипендии, пособия) в <code>G</code> <b>не включаются</b> — они перераспределение, не производство.
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.3 ВВП по расходам -->
+  <article class="topic" id="t-gdp-exp" data-keys="ввп по расходам метод расходов expenditure approach">
+    <div class="topic-head"><h3>1.3 Метод измерения ВВП по расходам</h3><span class="badge">expenditure</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Метод суммирует все расходы на конечные товары и услуги в экономике.</p>
+      <div class="formula">
+        $$\boxed{\,Y = C + I + G + NX\,}$$
+      </div>
+      <ol class="steps">
+        <li><b>C</b>: расходы домохозяйств на потребление.</li>
+        <li><b>I</b>: валовые частные внутренние инвестиции (включая ΔInv).</li>
+        <li><b>G</b>: государственные закупки.</li>
+        <li><b>NX</b>: чистый экспорт = экспорт − импорт.</li>
+      </ol>
+      <div class="callout exam"><div class="label">✎ Экзаменационный совет</div>
+        В задачах часто дают <i>экспорт</i> и <i>импорт</i> отдельно — не забудьте их вычесть друг из друга, прежде чем сложить с C, I, G.
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.4 ВВП по доходам -->
+  <article class="topic" id="t-gdp-inc" data-keys="ввп по доходам income approach зарплата процент рента прибыль">
+    <div class="topic-head"><h3>1.4 Метод измерения ВВП по доходам</h3><span class="badge">income</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Метод по доходам</b> суммирует все доходы факторов производства плюс косвенные налоги и амортизацию.</div>
+      <div class="formula">
+        $$Y \;=\; w + r + R + \pi + T_{\text{косв}} + A$$
+        <div class="where">
+          <ul>
+            <li><code>w</code> — оплата труда наёмных работников (заработная плата, премии, отчисления);</li>
+            <li><code>r</code> — процентные доходы (доходы от капитала);</li>
+            <li><code>R</code> — рентные доходы (от земли, недвижимости);</li>
+            <li><code>π</code> — прибыль корпораций и доходы собственников;</li>
+            <li><code>T<sub>косв</sub></code> — косвенные налоги на бизнес (НДС, акцизы);</li>
+            <li><code>A</code> — амортизация (потребление основного капитала).</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Логика метода</h4>
+      <p>Каждый рубль расходов на конечный товар становится чьим-то доходом: зарплатой работников, процентом, рентой или прибылью. Поэтому сумма факторных доходов + косвенные налоги + амортизация = ВВП по расходам.</p>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Косвенные налоги и амортизация добавляются потому, что цена конечного товара включает их (помимо факторных доходов).
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.5 Метод по добавленной стоимости -->
+  <article class="topic" id="t-gdp-va" data-keys="добавленная стоимость value added метод">
+    <div class="topic-head"><h3>1.5 Метод измерения ВВП по сумме добавленной стоимости</h3><span class="badge">value added</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Добавленная стоимость</b> — стоимость, добавленная фирмой к стоимости приобретённых сырья и материалов на каждой стадии производства.</div>
+      <div class="formula">
+        $$VA_i \;=\; \text{Выручка}_i - \text{Затраты на промеж. продукцию}_i$$
+        $$\boxed{\,Y = \sum_{i=1}^{n} VA_i\,}$$
+      </div>
+      <h4>Зачем это нужно</h4>
+      <p>Метод исключает <b>двойной счёт</b>. Если суммировать всю выручку всех фирм, мы посчитаем стоимость промежуточных товаров несколько раз. Сумма добавленных стоимостей точно равна стоимости конечной продукции.</p>
+      <h4>Пример: производство хлеба</h4>
+      <table>
+        <tr><th>Стадия</th><th>Цена продажи</th><th>Затраты на промеж.</th><th>Добав. стоимость</th></tr>
+        <tr><td>Фермер (зерно)</td><td>10</td><td>0</td><td><b>10</b></td></tr>
+        <tr><td>Мельница (мука)</td><td>18</td><td>10</td><td><b>8</b></td></tr>
+        <tr><td>Пекарня (хлеб)</td><td>30</td><td>18</td><td><b>12</b></td></tr>
+        <tr><td colspan="3" style="text-align:right"><b>Итого VA:</b></td><td><b>30</b></td></tr>
+      </table>
+      <p>Сумма VA = 30 = стоимость конечного товара. Если бы суммировали выручку, получили бы 10+18+30 = 58 — неверно!</p>
+    </div>
+  </article>
+
+  <!-- 1.6 Номинальный и реальный ВВП -->
+  <article class="topic" id="t-gdp-real" data-keys="номинальный реальный ввп дефлятор индекс цен">
+    <div class="topic-head"><h3>1.6 Номинальный и реальный ВВП</h3><span class="badge">nominal / real</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def">
+        <p><b>Номинальный ВВП</b> — стоимость продукции в <i>текущих</i> ценах года.</p>
+        <p><b>Реальный ВВП</b> — стоимость продукции в <i>постоянных (базовых)</i> ценах. Очищен от инфляции.</p>
+      </div>
+      <div class="formula">
+        $$Y_{nom} \;=\; \sum p_t \cdot q_t \qquad Y_{real} \;=\; \sum p_0 \cdot q_t$$
+        $$\boxed{\,Y_{real} \;=\; \dfrac{Y_{nom}}{D}\cdot 100\%\,}$$
+        <div class="where">где <code>D</code> — дефлятор ВВП (в %).</div>
+      </div>
+      <h4>Зачем разделение</h4>
+      <p>Номинальный ВВП может вырасти просто из-за роста цен. Реальный ВВП показывает <b>истинный</b> рост производства.</p>
+      <div class="callout exam"><div class="label">✎ Экзаменационный совет</div>
+        Если в задаче «ВВП вырос на 10%, а инфляция 6%» — реальный рост ≈ 10 − 6 = 4%. Точнее: <code>(1+g<sub>nom</sub>)/(1+π) − 1</code>.
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.7 Чистый ВВП -->
+  <article class="topic" id="t-nvp" data-keys="чистый ввп nvp амортизация">
+    <div class="topic-head"><h3>1.7 Чистый ВВП (ЧВП): определение и формула</h3><span class="badge">NDP</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Чистый ВВП (ЧВП, Net Domestic Product)</b> — ВВП, уменьшенный на амортизацию (потребление основного капитала).</div>
+      <div class="formula">
+        $$\boxed{\,NDP \;=\; GDP - A\,}$$
+        <div class="where"><code>A</code> — амортизация. Показывает, сколько капитала «съедено» за период.</div>
+      </div>
+      <p>ЧВП точнее отражает реально доступные обществу ресурсы: часть произведённого ушла на возмещение износа машин и оборудования.</p>
+    </div>
+  </article>
+
+  <!-- 1.8 ВНД -->
+  <article class="topic" id="t-gni" data-keys="внд gni валовой национальный доход разница ввп">
+    <div class="topic-head"><h3>1.8 Валовой национальный доход (ВНД). ВВП vs ВНД</h3><span class="badge">GNI</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def">
+        <p><b>ВНД</b> — совокупный доход, полученный <b>резидентами</b> страны (где бы их факторы ни работали) за период.</p>
+        <p><b>ВВП</b> — стоимость продукции, произведённой <b>на территории</b> страны (кто бы её ни создавал).</p>
+      </div>
+      <div class="formula">
+        $$\boxed{\,GNI \;=\; GDP + NFI\,}$$
+        <div class="where">
+          <ul>
+            <li><code>NFI</code> — чистый факторный доход из-за рубежа = доходы резидентов от факторов за рубежом − доходы нерезидентов от факторов внутри страны.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="compare">
+        <div><h4>ВВП — территориальный</h4><p>Включает всё, что произведено на территории страны, в том числе иностранными компаниями.</p></div>
+        <div><h4>ВНД — национальный</h4><p>Включает всё, что заработали граждане страны, в том числе за её пределами.</p></div>
+      </div>
+      <p><b>Пример:</b> у страны много мигрантов, отправляющих переводы домой. У такой страны <code>NFI &gt; 0</code>, и ВНД больше ВВП.</p>
+    </div>
+  </article>
+
+  <!-- 1.9 NFI -->
+  <article class="topic" id="t-nfi" data-keys="чистый факторный доход из за рубежа nfi">
+    <div class="topic-head"><h3>1.9 Чистый факторный доход из-за рубежа (NFI)</h3><span class="badge">NFI</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>NFI (Net Factor Income from Abroad)</b> — разница между доходами, полученными резидентами от их факторов за границей, и доходами, выплаченными нерезидентам, чьи факторы используются внутри страны.</div>
+      <div class="formula">
+        $$NFI \;=\; FI_{\text{резид. за рубежом}} \;-\; FI_{\text{нерезид. внутри}}$$
+        $$GNI \;=\; GDP + NFI$$
+      </div>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Если <code>NFI &gt; 0</code> → ВНД &gt; ВВП. Если <code>NFI &lt; 0</code> → ВНД &lt; ВВП.
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.10 Национальный доход -->
+  <article class="topic" id="t-ni" data-keys="национальный доход ni формула">
+    <div class="topic-head"><h3>1.10 Национальный доход (НД)</h3><span class="badge">NI</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Национальный доход (НД)</b> — суммарный факторный доход (заработная плата, процент, рента, прибыль), полученный резидентами в результате производства.</div>
+      <div class="formula">
+        $$NI \;=\; GNI - A - T_{\text{косв}}$$
+        <div class="where">
+          <ul>
+            <li><code>A</code> — амортизация;</li>
+            <li><code>T<sub>косв</sub></code> — косвенные налоги.</li>
+          </ul>
+        </div>
+        $$NI \;=\; w + r + R + \pi$$
+      </div>
+      <p>НД отражает «чистые» доходы факторов производства — без амортизации (она восстанавливает капитал) и без косвенных налогов (они идут государству, а не факторам).</p>
+    </div>
+  </article>
+
+  <!-- 1.11 Личный доход -->
+  <article class="topic" id="t-pi" data-keys="личный доход pi формула">
+    <div class="topic-head"><h3>1.11 Личный доход (ЛД)</h3><span class="badge">PI</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Личный доход (ЛД, Personal Income)</b> — доход, фактически полученный домохозяйствами (после корректировок НД на нераспределённую прибыль, налоги корпораций и трансферты).</div>
+      <div class="formula">
+        $$PI \;=\; NI \;-\; \pi_{\text{нерасп}} \;-\; T_{\text{корп}} \;-\; \text{Взносы соц. страх.} \;+\; TR$$
+        <div class="where">
+          <ul>
+            <li><code>π<sub>нерасп</sub></code> — нераспределённая прибыль корпораций;</li>
+            <li><code>T<sub>корп</sub></code> — налоги на прибыль корпораций;</li>
+            <li>Взносы соц. страхования — отчисления, не доходящие до населения напрямую;</li>
+            <li><code>TR</code> — трансфертные платежи (пенсии, пособия).</li>
+          </ul>
+        </div>
+      </div>
+      <p>ЛД <b>включает</b> трансферты, потому что они реально получаются населением, хоть и не являются заработанным факторным доходом.</p>
+    </div>
+  </article>
+
+  <!-- 1.12 ЛРД -->
+  <article class="topic" id="t-pdi" data-keys="личный располагаемый доход рлд лрд pdi disposable income">
+    <div class="topic-head"><h3>1.12 Личный располагаемый доход (ЛРД)</h3><span class="badge">DPI</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>ЛРД (Disposable Personal Income)</b> — личный доход за вычетом индивидуальных (прямых) налогов; именно его домохозяйства распределяют между потреблением и сбережением.</div>
+      <div class="formula">
+        $$\boxed{\,DPI \;=\; PI - T_{\text{инд}}\,}$$
+        $$DPI \;=\; C + S$$
+        <div class="where"><code>T<sub>инд</sub></code> — индивидуальные (подоходный) налоги; <code>C</code> — потребление; <code>S</code> — сбережения.</div>
+      </div>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Именно ЛРД (а не ВВП!) является аргументом функции потребления Кейнса <code>C = C₀ + c·Yd</code>.
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.13 Полная занятость -->
+  <article class="topic" id="t-potential" data-keys="полная занятость потенциальный ввп ne yf">
+    <div class="topic-head"><h3>1.13 Полная занятость. Потенциальный ВВП</h3><span class="badge">Y*</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def">
+        <p><b>Полная занятость</b> — состояние рынка труда, при котором фактический уровень безработицы равен <b>естественному</b> (нет циклической безработицы; есть только фрикционная и структурная).</p>
+        <p><b>Потенциальный ВВП (Y*)</b> — объём выпуска, достижимый при полной занятости и нормальной загрузке мощностей. Долгосрочный «трендовый» уровень.</p>
+      </div>
+      <div class="formula">
+        $$u^* \;=\; u_{frict} + u_{struct} \quad (\text{естественный уровень безработицы})$$
+        $$Y^* \;=\; F(K^*, L^*, A) \quad (\text{потенциальный выпуск})$$
+      </div>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Потенциальный ВВП — не максимально возможный «любой ценой», а уровень, устойчиво воспроизводимый без ускорения инфляции (NAIRU-связь).
+      </div>
+    </div>
+  </article>
+
+  <!-- 1.14 Разрыв -->
+  <article class="topic" id="t-gap" data-keys="отклонение фактического ввп потенциального разрыв output gap">
+    <div class="topic-head"><h3>1.14 Отклонение фактического ВВП от потенциального</h3><span class="badge">output gap</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Разрыв ВВП (output gap)</b> — относительное отклонение фактического Y от потенциального Y*. Положительный — перегрев; отрицательный — спад.</div>
+      <div class="formula">
+        $$\text{gap}\;=\;\dfrac{Y - Y^*}{Y^*}\cdot 100\%$$
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Output gap">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/></marker></defs>
+          <line x1="40" y1="190" x2="460" y2="190" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="40" y1="190" x2="40" y2="20" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#arr)"/>
+          <text x="450" y="210" font-size="11" fill="#1f4e79">время</text>
+          <text x="50" y="20" font-size="11" fill="#1f4e79">Y</text>
+          <line x1="40" y1="100" x2="460" y2="100" stroke="#1f4e79" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <text x="380" y="95" font-size="12" fill="#1f4e79">Y* (потенц.)</text>
+          <path d="M40,100 C 100,160 160,40 220,100 S 340,160 460,90" stroke="#8b1e3f" stroke-width="2" fill="none"/>
+          <text x="380" y="80" font-size="12" fill="#8b1e3f">Y факт.</text>
+          <circle cx="160" cy="55" r="3" fill="#b07d2f"/><text x="165" y="50" font-size="10" fill="#b07d2f">перегрев</text>
+          <circle cx="280" cy="145" r="3" fill="#b07d2f"/><text x="285" y="160" font-size="10" fill="#b07d2f">спад</text>
+        </svg>
+        <div class="caption">Циклические колебания фактического ВВП вокруг потенциальной траектории.</div>
+      </div>
+      <div class="grid">
+        <div class="mini"><b>gap &gt; 0</b> — инфляционный разрыв, перегрев экономики</div>
+        <div class="mini"><b>gap = 0</b> — экономика на полной занятости</div>
+        <div class="mini"><b>gap &lt; 0</b> — рецессионный разрыв, недогрузка</div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ===================== РАЗДЕЛ II — ИНДЕКСЫ ЦЕН И ИНФЛЯЦИЯ ===================== -->
+<section class="section" id="s2">
+  <h2 class="section-title"><span class="ico">II</span> Индексы цен и инфляция</h2>
+
+  <article class="topic" id="t-cpi" data-keys="cpi индекс потребительских цен формула ласпейрес">
+    <div class="topic-head"><h3>2.1 Индекс потребительских цен (CPI)</h3><span class="badge">CPI</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>CPI (Consumer Price Index)</b> — отношение стоимости фиксированной потребительской корзины в текущих ценах к её стоимости в ценах базового года. Рассчитывается по формуле Ласпейреса (с весами базового года).</div>
+      <div class="formula">
+        $$\boxed{\,CPI \;=\; \dfrac{\sum p_t \cdot q_0}{\sum p_0 \cdot q_0}\cdot 100\%\,}$$
+        <div class="where">
+          <ul>
+            <li><code>p<sub>t</sub></code>, <code>p<sub>0</sub></code> — цены в текущем и базовом периодах;</li>
+            <li><code>q<sub>0</sub></code> — количество товаров в корзине базового периода (фиксированный набор).</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Экономический смысл</h4>
+      <p>Показывает, как изменилась стоимость стандартной корзины товаров и услуг, потребляемых типичным домохозяйством. Используется для индексации зарплат, пенсий, контрактов и оценки инфляции.</p>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        В CPI <b>фиксирован</b> набор товаров → индекс <b>завышает</b> рост стоимости жизни (не учитывает замещение дорожающих товаров дешевыми).
+      </div>
+      <h4>Пример</h4>
+      <p>Корзина: 10 хлеба × 30 = 300 (база); 10 хлеба × 36 = 360 (текущ.). CPI = 360/300 × 100% = <b>120%</b>. Цены выросли на 20%.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-deflator" data-keys="дефлятор ввп deflator пааше">
+    <div class="topic-head"><h3>2.2 Дефлятор ВВП</h3><span class="badge">Deflator</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Дефлятор ВВП</b> — отношение номинального ВВП к реальному; общий показатель уровня цен <b>всех</b> произведённых товаров и услуг. Считается по Пааше (веса текущего периода).</div>
+      <div class="formula">
+        $$\boxed{\,D \;=\; \dfrac{Y_{nom}}{Y_{real}}\cdot 100\% \;=\; \dfrac{\sum p_t q_t}{\sum p_0 q_t}\cdot 100\%\,}$$
+      </div>
+      <h4>В чем отличие охвата</h4>
+      <p>Дефлятор охватывает <b>все</b> конечные товары и услуги, произведённые внутри страны (включая инвестиционные, государственные). CPI — только потребительские.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-cpi-vs-def" data-keys="cpi vs дефлятор сравнение различия">
+    <div class="topic-head"><h3>2.3 Различия между дефлятором и индексом потребительских цен</h3><span class="badge">CPI vs D</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Признак</th><th>CPI (Ласпейрес)</th><th>Дефлятор (Пааше)</th></tr>
+        <tr><td>Охват товаров</td><td>Только потребительская корзина</td><td>Все конечные товары и услуги</td></tr>
+        <tr><td>Импорт</td><td>Включает (потребляется в стране)</td><td>Не включает (только внутреннее производство)</td></tr>
+        <tr><td>Веса (количества)</td><td>Базового года (q₀)</td><td>Текущего года (qₜ)</td></tr>
+        <tr><td>Смещение</td><td>Завышает инфляцию</td><td>Занижает инфляцию</td></tr>
+        <tr><td>Назначение</td><td>Стоимость жизни</td><td>Очищение ВВП от цен</td></tr>
+      </table>
+      <div class="callout exam"><div class="label">✎ Экзаменационный совет</div>
+        Дорожание импортной нефти отразится на CPI (бензин в корзине), но не на дефляторе, если страна сама нефть не добывает.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-laspeyres" data-keys="ласпейрес пааше laspeyres paasche индекс">
+    <div class="topic-head"><h3>2.4 Индексы Ласпейреса и Пааше</h3><span class="badge">L / P</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$I_L \;=\; \dfrac{\sum p_t q_0}{\sum p_0 q_0}\cdot 100\%  \qquad I_P \;=\; \dfrac{\sum p_t q_t}{\sum p_0 q_t}\cdot 100\%$$
+      </div>
+      <div class="compare">
+        <div><h4>Ласпейрес (I<sub>L</sub>)</h4><p>Веса — <b>базисного</b> периода. Удобен (корзина известна), но <b>завышает</b> инфляцию: не учитывает, что потребители замещают подорожавшие товары.</p></div>
+        <div><h4>Пааше (I<sub>P</sub>)</h4><p>Веса — <b>текущего</b> периода. Учитывает изменение структуры потребления, но <b>занижает</b> инфляцию: учитывает уже состоявшиеся замещения.</p></div>
+      </div>
+      <p>На практике <code>I<sub>L</sub> ≥ I<sub>P</sub></code> (эффект замещения).</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fisher" data-keys="индекс фишера fisher формула">
+    <div class="topic-head"><h3>2.5 Индекс Фишера: определение и формула</h3><span class="badge">Fisher</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Индекс Фишера</b> — среднее геометрическое индексов Ласпейреса и Пааше; «идеальный индекс», частично устраняющий смещения.</div>
+      <div class="formula">
+        $$\boxed{\,I_F \;=\; \sqrt{\,I_L \cdot I_P\,}\,}$$
+      </div>
+      <h4>Свойства</h4>
+      <ul>
+        <li>Удовлетворяет тесту обратимости во времени.</li>
+        <li>Сглаживает разнонаправленные смещения L и P.</li>
+        <li>Используется в международной статистике (PPP-сравнения).</li>
+      </ul>
+      <p><b>Пример:</b> I<sub>L</sub> = 120%, I<sub>P</sub> = 110% → I<sub>F</sub> = √(1.20·1.10)·100% ≈ <b>114.9%</b>.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-inflation" data-keys="инфляция виды типы умеренная галопирующая гиперинфляция">
+    <div class="topic-head"><h3>2.6 Инфляция и её виды</h3><span class="badge">Inflation</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Инфляция</b> — устойчивый рост общего уровня цен в экономике, сопровождающийся снижением покупательной способности денег.</div>
+      <h4>По темпу роста цен</h4>
+      <table>
+        <tr><th>Тип</th><th>Темп в год</th><th>Характеристика</th></tr>
+        <tr><td>Умеренная (ползучая)</td><td>до 10%</td><td>Прогнозируема, не разрушает экономику</td></tr>
+        <tr><td>Галопирующая</td><td>10–200%</td><td>Деньги быстро обесцениваются, бегство в товары</td></tr>
+        <tr><td>Гиперинфляция</td><td>&gt;50% в месяц</td><td>Распад денежной системы, бартер</td></tr>
+      </table>
+      <h4>По характеру протекания</h4>
+      <ul>
+        <li><b>Открытая</b> — проявляется в росте цен;</li>
+        <li><b>Подавленная</b> — цены фиксированы, проявляется в дефиците.</li>
+      </ul>
+      <h4>По причинам</h4>
+      <ul>
+        <li><b>Инфляция спроса</b> — AD растет быстрее, чем AS;</li>
+        <li><b>Инфляция издержек</b> — рост цен из-за удорожания факторов (зарплаты, сырьё).</li>
+      </ul>
+      <h4>По соотношению темпов</h4>
+      <ul>
+        <li><b>Сбалансированная / несбалансированная</b>;</li>
+        <li><b>Ожидаемая / неожиданная</b>.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-inflation-rate" data-keys="уровень инфляции формула расчета">
+    <div class="topic-head"><h3>2.7 Уровень инфляции. Формула расчёта</h3><span class="badge">π</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Уровень (темп) инфляции</b> — относительный прирост индекса цен за период.</div>
+      <div class="formula">
+        $$\boxed{\,\pi \;=\; \dfrac{P_t - P_{t-1}}{P_{t-1}}\cdot 100\%\,}$$
+        $$\pi \;=\; \dfrac{CPI_t - CPI_{t-1}}{CPI_{t-1}}\cdot 100\%$$
+      </div>
+      <p><b>Пример:</b> CPI₁ = 110, CPI₂ = 121. π = (121−110)/110·100% = <b>10%</b>.</p>
+      <h4>Правило 70</h4>
+      <div class="formula">
+        $$T_{2\times} \;\approx\; \dfrac{70}{\pi\,(\%) }$$
+        <div class="where">Время удвоения цен (приближённо). При π = 7% цены удвоятся за ~10 лет.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fisher-eq" data-keys="уравнение фишера номинальная реальная ставка">
+    <div class="topic-head"><h3>2.8 Уравнение Фишера</h3><span class="badge">i ≈ r + π</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Уравнение Фишера</b> связывает номинальную и реальную процентные ставки с уровнем инфляции.</div>
+      <div class="formula">
+        $$\boxed{\,(1+i) \;=\; (1+r)(1+\pi^e)\,}$$
+        $$\text{приближённо: } \quad i \;\approx\; r + \pi^e$$
+        <div class="where">
+          <ul>
+            <li><code>i</code> — номинальная процентная ставка;</li>
+            <li><code>r</code> — реальная процентная ставка;</li>
+            <li><code>π<sup>e</sup></code> — ожидаемая инфляция.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Эффект Фишера</h4>
+      <p>В долгосрочном периоде изменение ожидаемой инфляции один-к-одному переходит в номинальную ставку, не влияя на реальную.</p>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Сберегатели проигрывают, если <b>фактическая</b> инфляция оказывается <b>выше ожидаемой</b>: реальная доходность r = i − π оказывается меньше ожидаемой.
+      </div>
+    </div>
+  </article>
+</section>
+    <!-- ===================== РАЗДЕЛ III — БЕЗРАБОТИЦА ===================== -->
+<section class="section" id="s3">
+  <h2 class="section-title"><span class="ico">III</span> Безработица</h2>
+
+  <article class="topic" id="t-unemp" data-keys="безработица рабочая сила занятые безработные">
+    <div class="topic-head"><h3>3.1 Понятие безработицы. Рабочая сила, занятые и безработные</h3><span class="badge">u</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def">
+        <p><b>Рабочая сила (L)</b> — экономически активное население: занятые + безработные.</p>
+        <p><b>Занятые (E)</b> — лица, имеющие работу (включая частичную).</p>
+        <p><b>Безработные (U)</b> — лица, не имеющие работы, активно ищущие её и готовые приступить к ней.</p>
+      </div>
+      <div class="formula">
+        $$L = E + U$$
+        $$\boxed{\,u \;=\; \dfrac{U}{L}\cdot 100\%\,}$$
+        <div class="where">Уровень безработицы — доля безработных в рабочей силе. Не делим на всё население!</div>
+      </div>
+      <h4>Кто НЕ входит в рабочую силу</h4>
+      <ul>
+        <li>Дети до 16 лет;</li>
+        <li>Студенты дневного отделения;</li>
+        <li>Пенсионеры;</li>
+        <li>Домохозяйки;</li>
+        <li>«Отчаявшиеся» (прекратили поиск работы).</li>
+      </ul>
+      <div class="callout exam"><div class="label">✎ Экзаменационный совет</div>
+        Если в задаче дают «всё население» — сначала выделите рабочую силу, иначе уровень безработицы будет занижен.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-unemp-types" data-keys="виды безработицы фрикционная структурная циклическая сезонная естественная">
+    <div class="topic-head"><h3>3.2 Виды безработицы</h3><span class="badge">types</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Вид</th><th>Причина</th><th>Длительность</th><th>Часть естественной?</th></tr>
+        <tr><td><b>Фрикционная</b></td><td>Поиск работы, смена места, выпускники</td><td>Короткая</td><td>✔ Да</td></tr>
+        <tr><td><b>Структурная</b></td><td>Несоответствие квалификации (технологии, отрасли)</td><td>Длительная</td><td>✔ Да</td></tr>
+        <tr><td><b>Циклическая</b></td><td>Спад в экономике (Y &lt; Y*)</td><td>Зависит от цикла</td><td>✘ Нет</td></tr>
+        <tr><td><b>Сезонная</b></td><td>Сезонные колебания спроса (с/х, туризм)</td><td>Сезонная</td><td>≈ В естественной</td></tr>
+      </table>
+      <div class="formula">
+        $$u^* = u_{frict} + u_{struct} \quad (\text{естественный уровень})$$
+        $$u_{cycl} = u - u^* \quad (\text{циклическая})$$
+      </div>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Полная занятость не означает u = 0. Это значит u = u* (около 4–6% в развитых странах).
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-okun" data-keys="закон оукена okun коэффициент циклическая безработица разрыв">
+    <div class="topic-head"><h3>3.3 Закон Оукена</h3><span class="badge">Okun</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Закон Оукена</b> — эмпирическая зависимость: каждый процентный пункт превышения фактической безработицы над естественной приводит к отставанию фактического ВВП от потенциального на β % (β ≈ 2–3).</div>
+      <div class="formula">
+        $$\boxed{\,\dfrac{Y - Y^*}{Y^*}\cdot 100\% \;=\; -\,\beta\,(u - u^*)\,}$$
+        <div class="where">
+          <ul>
+            <li><code>Y, Y*</code> — фактический и потенциальный ВВП;</li>
+            <li><code>u, u*</code> — фактический и естественный уровни безработицы (в %);</li>
+            <li><code>β</code> — коэффициент Оукена (для США исторически ≈ 2.5; для разных стран различается).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="200" x2="430" y2="200" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="200" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="430" y="220" font-size="11" fill="#1f4e79">u − u* (%)</text>
+          <text x="20" y="20" font-size="11" fill="#1f4e79">(Y−Y*)/Y* (%)</text>
+          <line x1="50" y1="120" x2="430" y2="120" stroke="#999" stroke-dasharray="3 3"/>
+          <line x1="240" y1="200" x2="240" y2="20" stroke="#999" stroke-dasharray="3 3"/>
+          <text x="245" y="35" font-size="10" fill="#666">u = u*</text>
+          <line x1="60" y1="40" x2="420" y2="200" stroke="#8b1e3f" stroke-width="2.5"/>
+          <text x="370" y="180" font-size="11" fill="#8b1e3f" font-style="italic">наклон = −β</text>
+          <circle cx="240" cy="120" r="4" fill="#b07d2f"/>
+          <text x="248" y="115" font-size="10" fill="#b07d2f">полная занятость</text>
+        </svg>
+        <div class="caption">Закон Оукена: обратная линейная связь циклической безработицы и относительного отклонения ВВП.</div>
+      </div>
+      <h4>Пример</h4>
+      <p>u = 8%, u* = 5%, β = 2.5. Тогда отставание ВВП = −2.5·(8−5) = <b>−7.5%</b>. Если Y* = 1000, то Y ≈ 925.</p>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Связь работает <b>в обе стороны</b>: u &lt; u* → Y &gt; Y* (перегрев).
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-phillips" data-keys="кривая филлипса phillips инфляция безработица">
+    <div class="topic-head"><h3>3.4 Кривая Филлипса</h3><span class="badge">Phillips</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Кривая Филлипса</b> — обратная зависимость между уровнем безработицы и темпом инфляции (в краткосрочном периоде).</div>
+      <h4>Краткосрочная кривая (с учётом ожиданий и шоков)</h4>
+      <div class="formula">
+        $$\boxed{\,\pi \;=\; \pi^e \;-\; \alpha\,(u - u^*) \;+\; \varepsilon\,}$$
+        <div class="where">
+          <ul>
+            <li><code>π</code> — фактическая инфляция;</li>
+            <li><code>π<sup>e</sup></code> — ожидаемая инфляция;</li>
+            <li><code>u, u*</code> — фактический и естественный уровень безработицы;</li>
+            <li><code>α &gt; 0</code> — чувствительность инфляции к разрыву безработицы;</li>
+            <li><code>ε</code> — шок предложения.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Долгосрочная кривая</h4>
+      <div class="formula">
+        $$u = u^* \quad \forall\, \pi \quad \Longrightarrow \quad LRPC \text{ — вертикальная прямая в } u^*$$
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="220" x2="430" y2="220" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="220" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="425" y="240" font-size="11" fill="#1f4e79">u, %</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">π, %</text>
+          <!-- LRPC -->
+          <line x1="240" y1="220" x2="240" y2="20" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="245" y="35" font-size="11" fill="#1f4e79">LRPC (u*)</text>
+          <!-- SRPC -->
+          <path d="M70,40 Q 200,150 410,210" stroke="#8b1e3f" stroke-width="2.5" fill="none"/>
+          <text x="350" y="190" font-size="11" fill="#8b1e3f" font-style="italic">SRPC</text>
+          <circle cx="240" cy="135" r="4" fill="#b07d2f"/>
+          <text x="246" y="130" font-size="10" fill="#b07d2f">точка естеств. безработицы</text>
+        </svg>
+        <div class="caption">Краткосрочная (SRPC) и долгосрочная (LRPC) кривые Филлипса.</div>
+      </div>
+      <h4>Стагфляция (1970-е)</h4>
+      <p>Шок предложения (рост цен на нефть) сдвинул SRPC <b>вверх</b>: инфляция и безработица выросли одновременно. Это подорвало раннюю интерпретацию Филлипса как стабильной убывающей зависимости.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-infl-unemp" data-keys="взаимосвязь инфляции и безработицы">
+    <div class="topic-head"><h3>3.5 Взаимосвязь инфляции и безработицы</h3><span class="badge">π ↔ u</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>В <b>краткосрочном</b> периоде существует обратная связь: рост AD снижает u, но повышает π (движение по SRPC влево-вверх).</p>
+      <p>В <b>долгосрочном</b> периоде связи нет: u возвращается к u*, инфляция определяется денежной политикой (LRPC вертикальна).</p>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        <b>Принцип нейтральности денег в долгосрочном периоде</b>: можно изменить цены и ожидания, но не реальный u в долгосроке.
+      </div>
+      <div class="grid">
+        <div class="mini"><b>SRPC ↔ AS<sub>SR</sub></b> — обе показывают ту же связь: разрыв ВВП ↔ давление на цены.</div>
+        <div class="mini"><b>NAIRU</b> — уровень безработицы, не ускоряющий инфляцию (≈ u*).</div>
+        <div class="mini"><b>Шок предложения</b> сдвигает SRPC вверх → стагфляция.</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ IV — ЦИКЛЫ И РАЗРЫВЫ ===================== -->
+<section class="section" id="s4">
+  <h2 class="section-title"><span class="ico">IV</span> Экономический цикл и разрывы</h2>
+
+  <article class="topic" id="t-cycle" data-keys="экономический цикл стадии подъем спад депрессия оживление пик">
+    <div class="topic-head"><h3>4.1 Стадии экономического цикла и их характеристики</h3><span class="badge">cycle</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Экономический цикл</b> — периодические колебания экономической активности (ВВП, занятости, цен) вокруг долгосрочного тренда.</div>
+      <h4>Четыре фазы</h4>
+      <table>
+        <tr><th>Фаза</th><th>Характеристика</th><th>Y</th><th>u</th><th>π</th></tr>
+        <tr><td><b>Подъём (экспансия)</b></td><td>Рост выпуска, занятости, инвестиций</td><td>↑</td><td>↓</td><td>↑</td></tr>
+        <tr><td><b>Пик (бум)</b></td><td>Максимум активности, перегрев, Y &gt; Y*</td><td>max</td><td>min</td><td>↑↑</td></tr>
+        <tr><td><b>Спад (рецессия)</b></td><td>Сокращение Y &gt; 2 кв. подряд</td><td>↓</td><td>↑</td><td>↓</td></tr>
+        <tr><td><b>Дно (депрессия)</b></td><td>Минимум, банкротства, низкий спрос</td><td>min</td><td>max</td><td>≈ 0</td></tr>
+      </table>
+      <div class="figure">
+        <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="180" x2="460" y2="180" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="40" y1="180" x2="40" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="450" y="200" font-size="11" fill="#1f4e79">время</text>
+          <text x="50" y="20" font-size="11" fill="#1f4e79">Y</text>
+          <line x1="40" y1="170" x2="460" y2="40" stroke="#999" stroke-dasharray="4 4"/>
+          <text x="380" y="55" font-size="11" fill="#666">тренд (Y*)</text>
+          <path d="M40,160 C 90,100 130,80 170,90 C 210,100 230,170 270,170 C 310,170 340,80 390,70 C 420,65 440,90 460,80" stroke="#8b1e3f" stroke-width="2" fill="none"/>
+          <text x="135" y="75" font-size="10" fill="#b07d2f">пик</text>
+          <text x="245" y="185" font-size="10" fill="#b07d2f">дно</text>
+          <text x="345" y="65" font-size="10" fill="#b07d2f">пик</text>
+        </svg>
+        <div class="caption">Колебания фактического выпуска вокруг тренда: четыре фазы цикла.</div>
+      </div>
+      <h4>Виды циклов</h4>
+      <ul>
+        <li><b>Китчина</b> — 3–4 года (запасы);</li>
+        <li><b>Жугляра</b> — 7–11 лет (инвестиции);</li>
+        <li><b>Кузнеца</b> — 15–25 лет (демография, строительство);</li>
+        <li><b>Кондратьева</b> — 45–60 лет (технологические уклады).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-rec-gap" data-keys="рецессионный разрыв механизм устранения">
+    <div class="topic-head"><h3>4.2 Рецессионный разрыв и механизм его устранения</h3><span class="badge">recessionary gap</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Рецессионный разрыв</b> — величина, на которую совокупный спрос (планируемые расходы) <b>меньше</b> уровня, обеспечивающего полную занятость; фактический Y &lt; Y*.</div>
+      <div class="formula">
+        $$\Delta E_{plan} \;=\; \dfrac{Y^* - Y_e}{m_a} \quad \text{(требуемое доп. увеличение AE)}$$
+        <div class="where"><code>m<sub>a</sub></code> — мультипликатор автономных расходов; <code>Y<sub>e</sub></code> — фактическое равновесие.</div>
+      </div>
+      <h4>Механизм устранения</h4>
+      <ol class="steps">
+        <li><b>Рыночный (классический):</b> снижение зарплат и цен → рост AS → возврат к Y*. Долго и болезненно.</li>
+        <li><b>Государственный (кейнсианский):</b> стимулирующая фиск/мон политика → рост AD → быстрый возврат к Y*.</li>
+      </ol>
+      <div class="figure">
+        <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="220" x2="430" y2="220" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="220" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="425" y="240" font-size="11" fill="#1f4e79">Y</text>
+          <text x="20" y="20" font-size="11" fill="#1f4e79">AE</text>
+          <line x1="50" y1="220" x2="420" y2="40" stroke="#666" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="380" y="55" font-size="10" fill="#666">AE = Y (45°)</text>
+          <line x1="50" y1="180" x2="420" y2="80" stroke="#8b1e3f" stroke-width="2"/>
+          <text x="380" y="80" font-size="11" fill="#8b1e3f">AE</text>
+          <line x1="320" y1="220" x2="320" y2="20" stroke="#999" stroke-dasharray="3 3"/>
+          <text x="325" y="35" font-size="10" fill="#999">Y*</text>
+          <circle cx="240" cy="106" r="4" fill="#b07d2f"/>
+          <text x="195" y="100" font-size="10" fill="#b07d2f">E (Y&lt;Y*)</text>
+          <line x1="240" y1="106" x2="240" y2="220" stroke="#b07d2f" stroke-dasharray="2 2"/>
+          <line x1="240" y1="106" x2="320" y2="106" stroke="#3a8245" stroke-width="2"/>
+          <text x="255" y="100" font-size="10" fill="#3a8245" font-weight="700">рецесс. разрыв</text>
+        </svg>
+        <div class="caption">Кейнсианский крест: рецессионный разрыв требует увеличения AE для достижения Y*.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-infl-gap" data-keys="инфляционный разрыв механизм устранения перегрев">
+    <div class="topic-head"><h3>4.3 Инфляционный разрыв и механизм его устранения</h3><span class="badge">inflationary gap</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Инфляционный разрыв</b> — величина превышения совокупного спроса над уровнем полной занятости; AE &gt; Y*, экономика перегрета, давление на цены.</div>
+      <div class="formula">
+        $$\Delta E_{plan} \;=\; \dfrac{Y_e - Y^*}{m_a} \quad \text{(требуемое сокращение AE)}$$
+      </div>
+      <h4>Механизм устранения</h4>
+      <ol class="steps">
+        <li><b>Рыночный:</b> рост цен и зарплат → реальные балансы падают → AD сокращается до Y*.</li>
+        <li><b>Государственный:</b> сдерживающая политика (рост налогов, сокращение G, рост ставки) → AD ↓ → Y → Y*.</li>
+      </ol>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Инфляционный разрыв сопровождается ростом инфляции, рецессионный — ростом безработицы. Это два «болезненных» отклонения от Y*.
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ V — AD-AS ===================== -->
+<section class="section" id="s5">
+  <h2 class="section-title"><span class="ico">V</span> Модель совокупного спроса и предложения (AD-AS)</h2>
+
+  <article class="topic" id="t-ad" data-keys="совокупный спрос ad факторы">
+    <div class="topic-head"><h3>5.1 Совокупный спрос (AD) и факторы, влияющие на него</h3><span class="badge">AD</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Совокупный спрос (AD)</b> — реальный объём конечной продукции, который все экономические агенты (домохозяйства, фирмы, государство, заграница) готовы купить при каждом данном уровне цен.</div>
+      <div class="formula">
+        $$AD \;=\; C + I + G + NX$$
+      </div>
+      <h4>Почему AD имеет отрицательный наклон (по P)</h4>
+      <ol class="steps">
+        <li><b>Эффект Кейнса (реальных кассовых остатков, Pigou):</b> P↑ → реальная стоимость денег M/P↓ → C↓.</li>
+        <li><b>Эффект процентной ставки:</b> P↑ → спрос на деньги ↑ → i↑ → I↓ и расходы, чувствительные к ставке, ↓.</li>
+        <li><b>Эффект импорта (Mundell-Fleming):</b> P↑ → отечественные товары дороже → Ex↓, Im↑ → NX↓.</li>
+      </ol>
+      <h4>Неценовые факторы (сдвиги AD)</h4>
+      <table>
+        <tr><th>Фактор</th><th>Сдвиг AD</th></tr>
+        <tr><td>Рост благосостояния, оптимизм потребителей</td><td>→ вправо</td></tr>
+        <tr><td>Рост ставки процента (не из-за P)</td><td>→ влево</td></tr>
+        <tr><td>Рост денежной массы M</td><td>→ вправо</td></tr>
+        <tr><td>Снижение налогов / рост G</td><td>→ вправо</td></tr>
+        <tr><td>Рост ВВП за рубежом, ослабление нац. валюты</td><td>→ вправо (NX↑)</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="topic" id="t-as" data-keys="совокупное предложение as факторы краткосрочное долгосрочное">
+    <div class="topic-head"><h3>5.2 Совокупное предложение (AS) и факторы</h3><span class="badge">AS</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Совокупное предложение (AS)</b> — общий объём конечной продукции, который все производители готовы предложить при каждом данном уровне цен.</div>
+      <h4>Три отрезка классической AS</h4>
+      <ul>
+        <li><b>Кейнсианский (горизонтальный):</b> цены жёсткие, P фиксирован, Y меняется без изменения P;</li>
+        <li><b>Промежуточный:</b> восходящий, цены частично гибкие;</li>
+        <li><b>Классический (вертикальный):</b> Y = Y*, цены полностью гибкие.</li>
+      </ul>
+      <h4>Краткосрочная и долгосрочная AS</h4>
+      <div class="formula">
+        $$AS_{SR}: \; P \uparrow \;\Rightarrow\; Y \uparrow \;\;(\text{восход. наклон})$$
+        $$AS_{LR}: \; Y \;=\; Y^* \;\;(\text{вертикальная при } Y^*)$$
+      </div>
+      <h4>Неценовые факторы AS</h4>
+      <table>
+        <tr><th>Фактор</th><th>Сдвиг AS</th></tr>
+        <tr><td>Рост цен на ресурсы (нефть, зарплаты)</td><td>← влево (вверх)</td></tr>
+        <tr><td>Технологический прогресс</td><td>→ вправо (вниз)</td></tr>
+        <tr><td>Рост капитала, рабочей силы</td><td>→ вправо</td></tr>
+        <tr><td>Рост налогов на бизнес</td><td>← влево</td></tr>
+        <tr><td>Природные катастрофы, санкции</td><td>← влево</td></tr>
+      </table>
+      <div class="figure">
+        <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="220" x2="450" y2="220" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="220" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="445" y="240" font-size="11" fill="#1f4e79">Y</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">P</text>
+          <!-- LRAS -->
+          <line x1="320" y1="220" x2="320" y2="20" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="325" y="35" font-size="11" fill="#1f4e79">LRAS (Y*)</text>
+          <!-- SRAS -->
+          <path d="M70,205 Q 200,180 320,140 T 440,40" stroke="#8b1e3f" stroke-width="2.5" fill="none"/>
+          <text x="380" y="80" font-size="11" fill="#8b1e3f">SRAS</text>
+          <!-- Keynesian flat -->
+          <line x1="50" y1="200" x2="180" y2="200" stroke="#3a8245" stroke-width="2.5"/>
+          <text x="55" y="195" font-size="10" fill="#3a8245">кейнс. отрезок</text>
+        </svg>
+        <div class="caption">Совокупное предложение: горизонтальный (Кейнс), восходящий (SRAS) и вертикальный (LRAS) отрезки.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-as-keynes" data-keys="кейнсианская модель совокупного предложения горизонтальная">
+    <div class="topic-head"><h3>5.3 Кейнсианская модель совокупного предложения</h3><span class="badge">Keynes AS</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Кейнсианская AS</b> — горизонтальная линия в условиях недоиспользования ресурсов: при P = const можно увеличивать выпуск, наращивая занятость без давления на цены.</div>
+      <h4>Предпосылки</h4>
+      <ul>
+        <li>Жёсткость номинальных зарплат и цен в краткосрочном периоде;</li>
+        <li>Наличие свободных производственных мощностей и резервной армии труда;</li>
+        <li>Депрессивная экономика (Y &lt;&lt; Y*).</li>
+      </ul>
+      <h4>Следствия</h4>
+      <p>Увеличение AD (например, через G) приводит к росту реального выпуска и занятости, не вызывая инфляции. Поэтому именно в кейнсианской зоне максимально эффективна стимулирующая фискальная политика.</p>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Чем ближе экономика к Y*, тем круче AS — стимулирующая политика всё больше уходит в инфляцию, а не в рост Y.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-ad-as-nonprice" data-keys="неценовые факторы совокупного спроса предложения">
+    <div class="topic-head"><h3>5.4 Неценовые факторы совокупного спроса и предложения</h3><span class="badge">shifters</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="compare">
+        <div>
+          <h4>Сдвигают AD</h4>
+          <ul>
+            <li>Изменение M (денежного предложения);</li>
+            <li>Изменение налогов и G;</li>
+            <li>Ожидания потребителей и фирм;</li>
+            <li>Ставка процента (не из-за изменения P);</li>
+            <li>Доходы и обменные курсы партнёров (NX).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Сдвигают AS</h4>
+          <ul>
+            <li>Цены ресурсов (нефть, газ, зарплаты);</li>
+            <li>Производительность и технологии;</li>
+            <li>Налоги на бизнес;</li>
+            <li>Институты, регулирование;</li>
+            <li>Внешние шоки, природные явления.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Изменение P движет нас <b>вдоль</b> AD/AS. Изменение неценовых факторов <b>сдвигает</b> кривые целиком.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-sr-eq" data-keys="краткосрочное равновесие ad as">
+    <div class="topic-head"><h3>5.5 Краткосрочное равновесие AD-AS</h3><span class="badge">SR</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>В краткосрочном периоде равновесие достигается на пересечении AD и SRAS. При этом возможны три случая:</p>
+      <ul>
+        <li><b>Y &lt; Y*</b> — рецессионный разрыв (недогрузка, циклическая безработица);</li>
+        <li><b>Y = Y*</b> — полное равновесие (точка совпадает с LRAS);</li>
+        <li><b>Y &gt; Y*</b> — инфляционный разрыв (перегрев).</li>
+      </ul>
+      <div class="formula">
+        $$\text{Условие равновесия: } \; AD(P) \;=\; AS_{SR}(P)$$
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-lr-eq" data-keys="долгосрочное равновесие ad as lras">
+    <div class="topic-head"><h3>5.6 Долгосрочное равновесие AD-AS</h3><span class="badge">LR</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Долгосрочное равновесие</b> достигается на пересечении трёх кривых: AD, SRAS и LRAS, причём <b>Y = Y*</b>.</div>
+      <div class="formula">
+        $$\text{Условие LR-равновесия: } \; AD = AS_{SR} = AS_{LR} = Y^*$$
+      </div>
+      <p>В долгосроке цены и зарплаты гибкие; экономика «возвращается» к потенциальному выпуску независимо от шоков AD. Поэтому LRAS вертикальна.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-sr-lr" data-keys="переход краткосрочного к долгосрочному равновесию ad as">
+    <div class="topic-head"><h3>5.7 Переход от краткосрочного к долгосрочному равновесию</h3><span class="badge">SR → LR</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Допустим, AD сдвинулся вправо (рост M или G):</p>
+      <ol class="steps">
+        <li><b>SR:</b> Y &gt; Y*, P растёт умеренно (точка на восходящей SRAS);</li>
+        <li>Зарплаты и инфляционные ожидания постепенно подстраиваются вверх;</li>
+        <li><b>SRAS сдвигается влево-вверх</b>, цены растут дальше;</li>
+        <li><b>LR:</b> Y возвращается к Y*, но при <b>более высоком P</b>.</li>
+      </ol>
+      <div class="figure">
+        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="240" x2="460" y2="240" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="240" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="450" y="258" font-size="11" fill="#1f4e79">Y</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">P</text>
+          <!-- LRAS -->
+          <line x1="280" y1="240" x2="280" y2="20" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="285" y="35" font-size="10" fill="#1f4e79">LRAS</text>
+          <!-- SRAS1 -->
+          <line x1="80" y1="220" x2="450" y2="60" stroke="#8b1e3f" stroke-width="2"/>
+          <text x="430" y="80" font-size="10" fill="#8b1e3f">SRAS₁</text>
+          <!-- SRAS2 (shifted up) -->
+          <line x1="80" y1="180" x2="450" y2="20" stroke="#b07d2f" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="370" y="35" font-size="10" fill="#b07d2f">SRAS₂</text>
+          <!-- AD1 -->
+          <line x1="80" y1="60" x2="450" y2="220" stroke="#3a8245" stroke-width="2"/>
+          <text x="100" y="60" font-size="10" fill="#3a8245">AD₁</text>
+          <!-- AD2 -->
+          <line x1="160" y1="60" x2="460" y2="200" stroke="#3a8245" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="160" y="55" font-size="10" fill="#3a8245">AD₂</text>
+          <!-- Points -->
+          <circle cx="280" cy="143" r="4" fill="#1f4e79"/><text x="246" y="138" font-size="10" fill="#1f4e79">A</text>
+          <circle cx="335" cy="125" r="4" fill="#8b1e3f"/><text x="343" y="120" font-size="10" fill="#8b1e3f">B (Y&gt;Y*)</text>
+          <circle cx="280" cy="100" r="4" fill="#b07d2f"/><text x="245" y="95" font-size="10" fill="#b07d2f">C (LR)</text>
+        </svg>
+        <div class="caption">A → B → C: начальное равновесие, краткосрочный перегрев, долгосрочный возврат к Y* при более высоком P.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-equilibrium" data-keys="макроэкономическое равновесие ad as">
+    <div class="topic-head"><h3>5.8 Макроэкономическое равновесие в модели AD-AS</h3><span class="badge">general eq.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Состояние, при котором сумма планируемых расходов равна сумме произведённого продукта при сложившемся уровне цен. Имеет две формы — краткосрочную и долгосрочную (см. 5.5–5.7).</p>
+      <div class="formula">
+        $$AD(P^*) \;=\; AS(P^*) \;=\; Y^{**}$$
+      </div>
+      <p>Цена P* и выпуск Y** одновременно определяются пересечением кривых. В долгосроке Y** = Y*.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-demand-shock" data-keys="шок спроса ad шок ad-as">
+    <div class="topic-head"><h3>5.9 Влияние шока спроса на модель AD-AS</h3><span class="badge">demand shock</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Шок спроса</b> — резкий сдвиг AD (например, кризис доверия → AD↓, или резкая денежная экспансия → AD↑).</div>
+      <h4>Положительный шок спроса (AD↑)</h4>
+      <ul>
+        <li>SR: Y↑, P↑ (движемся вверх по SRAS);</li>
+        <li>LR: Y возвращается к Y*, P растёт ещё (SRAS сдвигается влево).</li>
+      </ul>
+      <h4>Отрицательный шок (AD↓)</h4>
+      <ul>
+        <li>SR: Y↓, P↓ (рецессия);</li>
+        <li>LR: рынок труда подстраивается, SRAS вправо, Y → Y* при более низком P.</li>
+      </ul>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Подстройка через LR-механизм может быть очень медленной — отсюда роль активной стабилизационной политики.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-supply-shock" data-keys="шок предложения as стагфляция">
+    <div class="topic-head"><h3>5.10 Влияние шока предложения на модель AD-AS</h3><span class="badge">supply shock</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Шок предложения</b> — резкое изменение SRAS (рост цен на нефть, неурожай, технологический прорыв).</div>
+      <h4>Негативный шок (SRAS ←)</h4>
+      <ul>
+        <li>P↑, Y↓ — <b>стагфляция</b>;</li>
+        <li>Дилемма политики: стимулировать AD → ускорим инфляцию; сжимать AD → углубим спад.</li>
+      </ul>
+      <h4>Позитивный шок (SRAS →)</h4>
+      <ul>
+        <li>P↓, Y↑ — благоприятный сценарий («рост без инфляции»);</li>
+        <li>Эпоха IT-1990-х в США часто приводится как пример.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-factors-1" data-keys="налоги денежная масса ad as влияние">
+    <div class="topic-head"><h3>5.11 Влияние факторов: рост ставок подоходного налога; рост M</h3><span class="badge">case</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>а) Рост ставок подоходного налога</h4>
+      <ul>
+        <li>Yd = Y − T ↓ → C↓ → <b>AD сдвигается влево</b>;</li>
+        <li>Снижается стимул к труду → возможный сдвиг AS влево (длинный период);</li>
+        <li>Итог в SR: Y↓, P↓.</li>
+      </ul>
+      <h4>б) Рост денежного предложения M</h4>
+      <ul>
+        <li>i↓ → I↑, C↑ (длительное пользование) → <b>AD сдвигается вправо</b>;</li>
+        <li>Прямого влияния на AS нет (нейтральность денег в долгосроке);</li>
+        <li>SR: Y↑, P↑; LR: только P↑, Y → Y*.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-factors-2" data-keys="ставка процента технологии ad as влияние">
+    <div class="topic-head"><h3>5.12 Влияние факторов: снижение ставки процента; ввод технологий</h3><span class="badge">case</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>а) Снижение ставки процента (мон. экспансия)</h4>
+      <ul>
+        <li>I↑, потребление длительного пользования↑ → <b>AD →</b>;</li>
+        <li>Возможен отток капитала, ослабление валюты → NX↑ (доп. сдвиг AD →);</li>
+        <li>SR: Y↑, P↑.</li>
+      </ul>
+      <h4>б) Ввод новых технологий</h4>
+      <ul>
+        <li>Производительность факторов растёт → <b>AS вправо</b> (как SRAS, так и LRAS);</li>
+        <li>Y* увеличивается, P снижается;</li>
+        <li>В долгосрочном периоде — основной источник экономического роста.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-ad-as-cross" data-keys="взаимосвязь модели ad as кейнсианского креста">
+    <div class="topic-head"><h3>5.13 Взаимосвязь модели AD-AS и кейнсианского креста</h3><span class="badge">link</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Кейнсианский крест — это модель определения равновесного выпуска <b>при фиксированных ценах</b>. AD-AS обобщает её, добавляя зависимость от P.</p>
+      <table>
+        <tr><th>Кейнсианский крест</th><th>AD-AS</th></tr>
+        <tr><td>Оси: AE (вверх), Y (вправо)</td><td>Оси: P (вверх), Y (вправо)</td></tr>
+        <tr><td>P = const (горизонтальная AS)</td><td>P переменна</td></tr>
+        <tr><td>AE = C+I+G+NX = Y</td><td>AD(P) = AS(P)</td></tr>
+        <tr><td>Сдвиг AE → новое Y</td><td>Сдвиг AE → сдвиг AD по P</td></tr>
+      </table>
+      <h4>Связь</h4>
+      <p>Каждой точке AD соответствует <b>отдельный</b> кейнсианский крест при своём P. Снижение P увеличивает реальные кассовые остатки → AE-линия сдвигается вверх → равновесный Y растёт. Геометрически это выражает отрицательный наклон AD.</p>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Кейнсианский крест работает на горизонтальном (кейнсианском) отрезке AS. На промежуточном/классическом отрезках для адекватного анализа нужна полная модель AD-AS.
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ VI — КЕЙНСИАНСКИЙ КРЕСТ ===================== -->
+<section class="section" id="s6">
+  <h2 class="section-title"><span class="ico">VI</span> Кейнсианский крест и мультипликаторы</h2>
+
+  <article class="topic" id="t-keynes-eq" data-keys="условия предпосылки макроэкономического равновесия модели кейнса">
+    <div class="topic-head"><h3>6.1 Условия и предпосылки макроэкономического равновесия в модели Кейнса</h3><span class="badge">eq.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Предпосылки</h4>
+      <ul>
+        <li>Цены и зарплаты <b>жёсткие</b> в краткосрочном периоде;</li>
+        <li>Экономика работает с недогрузкой (есть свободные ресурсы);</li>
+        <li>Объём выпуска определяется <b>спросом</b>;</li>
+        <li>Закрытая экономика или с экзогенным NX;</li>
+        <li>Ставка процента и инвестиции в простой модели — экзогенны.</li>
+      </ul>
+      <h4>Условие равновесия</h4>
+      <div class="formula">
+        $$AE \;=\; Y \quad \Longleftrightarrow \quad C + I + G + NX \;=\; Y$$
+        $$\text{эквивалентно: } \quad I + G + Ex \;=\; S + T + Im$$
+        <div class="where">«утечки = инъекции»: сбережения, налоги и импорт уравновешиваются инвестициями, госрасходами и экспортом.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-cons" data-keys="функция потребления кейнс c0 mpc">
+    <div class="topic-head"><h3>6.2 Функция потребления в кейнсианской модели</h3><span class="badge">C(Y)</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Функция потребления</b> — линейная зависимость потребления от располагаемого дохода.</div>
+      <div class="formula">
+        $$\boxed{\,C \;=\; C_0 + c\cdot Y_d\,}$$
+        <div class="where">
+          <ul>
+            <li><code>C₀</code> — автономное потребление (даже при Yd = 0; за счёт сбережений, кредита);</li>
+            <li><code>c = MPC</code> — предельная склонность к потреблению, 0 &lt; c &lt; 1;</li>
+            <li><code>Y<sub>d</sub> = Y − T</code> — располагаемый доход.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Свойства</h4>
+      <ul>
+        <li>Наклон линии C — это MPC;</li>
+        <li>Точка пересечения с осью C — автономное потребление C₀;</li>
+        <li>Биссектриса 45° показывает Y<sub>d</sub> = C; левее этой точки C &gt; Y<sub>d</sub> (отрицательное сбережение).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-save" data-keys="функция сбережения mps кейнс">
+    <div class="topic-head"><h3>6.3 Функция сбережения в кейнсианской модели</h3><span class="badge">S(Y)</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$S \;=\; Y_d - C \;=\; -C_0 + (1-c)\cdot Y_d \;=\; -C_0 + s\cdot Y_d$$
+        <div class="where"><code>s = MPS = 1 − MPC</code> — предельная склонность к сбережению; <code>−C₀</code> — отрицательное автономное сбережение (брать в долг).</div>
+      </div>
+      <p>Сумма функций C и S по построению равна Y<sub>d</sub>: <code>(C₀ + cY) + (−C₀ + sY) = Y</code>.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mpc" data-keys="mpc apc предельная средняя склонность к потреблению">
+    <div class="topic-head"><h3>6.4 Предельная (MPC) и средняя (APC) склонность к потреблению</h3><span class="badge">MPC, APC</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$MPC \;=\; \dfrac{\Delta C}{\Delta Y_d}\quad\text{(сколько из доп. рубля идёт на потребление)}$$
+        $$APC \;=\; \dfrac{C}{Y_d}\quad\text{(средняя доля потребления в доходе)}$$
+      </div>
+      <h4>Свойства</h4>
+      <ul>
+        <li><b>0 &lt; MPC &lt; 1</b>;</li>
+        <li>В кейнсианской функции MPC = const (наклон прямой);</li>
+        <li>APC по мере роста Y<sub>d</sub> убывает (потому что C₀ всё меньшая доля);</li>
+        <li><b>APC &gt; MPC</b> на любом уровне Y<sub>d</sub> &gt; 0.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mps" data-keys="mps aps предельная средняя склонность к сбережению">
+    <div class="topic-head"><h3>6.5 Предельная (MPS) и средняя (APS) склонность к сбережению</h3><span class="badge">MPS, APS</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$MPS \;=\; \dfrac{\Delta S}{\Delta Y_d} \;=\; 1 - MPC$$
+        $$APS \;=\; \dfrac{S}{Y_d} \;=\; 1 - APC$$
+      </div>
+      <p>Любая дополнительная единица располагаемого дохода либо потребляется, либо сберегается, поэтому <b>MPC + MPS = 1</b> и <b>APC + APS = 1</b>.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-inv" data-keys="функция инвестиций кейнс автономные ставка">
+    <div class="topic-head"><h3>6.6 Функция инвестиций в кейнсианской модели</h3><span class="badge">I(r)</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$I \;=\; I_0 - d\cdot r$$
+        <div class="where">
+          <ul>
+            <li><code>I₀</code> — автономные инвестиции (не зависят от ставки и Y);</li>
+            <li><code>d</code> — чувствительность инвестиций к ставке процента (d &gt; 0);</li>
+            <li><code>r</code> — реальная ставка процента.</li>
+          </ul>
+        </div>
+      </div>
+      <p>В простейшей модели Кейнса I часто принимают экзогенно: <code>I = I̅</code>. Связь с r вводится при выводе кривой IS.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-nx" data-keys="функция чистого экспорта nx обменный курс импорт">
+    <div class="topic-head"><h3>6.7 Функция чистого экспорта в кейнсианской модели</h3><span class="badge">NX(Y, e)</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$NX \;=\; Ex - Im \;=\; Ex_0 - m\cdot Y - n\cdot e$$
+        <div class="where">
+          <ul>
+            <li><code>m</code> — предельная склонность к импорту (рост Y → рост Im);</li>
+            <li><code>e</code> — реальный обменный курс (рост e → удорожание иностранных товаров → NX↑/↓ зависит от спецификации);</li>
+            <li><code>Ex₀</code> — автономный экспорт (определяется доходами партнёров).</li>
+          </ul>
+        </div>
+      </div>
+      <p>Импорт растёт с доходом — это ослабляет мультипликатор: часть прироста Y «утекает» за границу.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-autonom" data-keys="автономные расходы модель кейнса">
+    <div class="topic-head"><h3>6.8 Автономные расходы в модели Кейнса</h3><span class="badge">A</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Автономные расходы (A)</b> — часть совокупных расходов, не зависящая от текущего уровня дохода.</div>
+      <div class="formula">
+        $$A \;=\; C_0 + I_0 + G + Ex_0 - c\cdot T_0$$
+        $$AE \;=\; A + (c - m)\cdot Y \quad (\text{в открытой эк-ке с пропорц. налогами это сложнее})$$
+      </div>
+      <p>Любое изменение A (политика, ожидания, экспорт) запускает мультипликатор: ΔY = m<sub>a</sub> · ΔA.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-ad-keynes" data-keys="структура совокупного спроса кейнс планируемые расходы">
+    <div class="topic-head"><h3>6.9 Структурные элементы AD у Кейнса и уровень планируемых расходов</h3><span class="badge">E_plan</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$E_{plan} \;=\; C(Y_d) + I + G + NX$$
+        $$E_{plan} \;=\; C_0 + c(Y - T) + I + G + Ex - mY$$
+      </div>
+      <p>Это та самая прямая на кейнсианском кресте. Угол наклона = (c − m) при пропорциональных налогах — ещё меньше.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-planned" data-keys="планируемые фактические расходы запасы кейнсианский крест">
+    <div class="topic-head"><h3>6.10 Планируемые и фактические расходы. Равновесие</h3><span class="badge">E_plan = Y</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p><b>Планируемые расходы</b> — то, что фирмы и потребители <i>намеревались</i> потратить. <b>Фактические расходы</b> — то, что произошло на самом деле; они <b>всегда</b> равны выпуску Y (тождество ВВП).</p>
+      <h4>Что выравнивает план и факт</h4>
+      <p>Изменение запасов: если E<sub>plan</sub> &lt; Y, на складах накапливаются непроданные товары → фирмы сокращают производство → Y падает до E<sub>plan</sub>.</p>
+      <div class="formula">
+        $$\text{Равновесие: } \quad E_{plan} \;=\; Y \;\Longleftrightarrow\; \Delta Inv_{неплан} \;=\; 0$$
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="240" x2="460" y2="240" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="240" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="450" y="258" font-size="11" fill="#1f4e79">Y</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">AE, Y</text>
+          <line x1="50" y1="240" x2="430" y2="40" stroke="#666" stroke-dasharray="4 4"/>
+          <text x="395" y="55" font-size="10" fill="#666">AE = Y (45°)</text>
+          <line x1="50" y1="180" x2="430" y2="80" stroke="#8b1e3f" stroke-width="2.5"/>
+          <text x="395" y="80" font-size="11" fill="#8b1e3f">E_plan</text>
+          <line x1="50" y1="200" x2="100" y2="200" stroke="#3a8245" stroke-width="2"/>
+          <text x="55" y="195" font-size="10" fill="#3a8245">A = автоном.</text>
+          <circle cx="240" cy="120" r="5" fill="#b07d2f"/>
+          <text x="248" y="115" font-size="11" fill="#b07d2f" font-weight="700">E* (Y_e)</text>
+          <line x1="240" y1="120" x2="240" y2="240" stroke="#b07d2f" stroke-dasharray="2 2"/>
+        </svg>
+        <div class="caption">Равновесие в кейнсианском кресте: пересечение E_plan и биссектрисы 45°.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mult-aut" data-keys="мультипликатор автономных расходов">
+    <div class="topic-head"><h3>6.11 Мультипликатор автономных расходов</h3><span class="badge">m_a</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Мультипликатор автономных расходов (m<sub>a</sub>)</b> — коэффициент, показывающий, во сколько раз изменится равновесный выпуск при изменении автономных расходов на 1.</div>
+      <div class="formula">
+        $$\boxed{\,m_a \;=\; \dfrac{1}{1 - MPC}\,} \quad \text{(закрытая эк-ка, фиксир. налоги)}$$
+        $$m_a \;=\; \dfrac{1}{1 - MPC + MPM} \quad \text{(открытая, без подох. налога)}$$
+        $$\Delta Y \;=\; m_a \cdot \Delta A$$
+      </div>
+      <h4>Логика «бесконечной геом. прогрессии»</h4>
+      <p>Шаг 1: автономный рост ΔA → доход +ΔA. Шаг 2: получатели потратят MPC·ΔA. Шаг 3: следующие — MPC²·ΔA. И т.д. Сумма ряда = ΔA · (1 + MPC + MPC² + …) = ΔA/(1−MPC).</p>
+      <h4>Пример</h4>
+      <p>MPC = 0.8 → m<sub>a</sub> = 1/0.2 = <b>5</b>. Государство увеличило закупки на 100 → ΔY = 500.</p>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Чем выше MPC и ниже ставки «утечек» (налоги, импорт, сбережения), тем больше мультипликатор.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mult-tax" data-keys="мультипликатор кейнса с налогообложением пропорциональные">
+    <div class="topic-head"><h3>6.12 Мультипликатор Кейнса с учётом налогообложения</h3><span class="badge">m_a (T)</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Если налоги пропорциональны доходу <code>T = T₀ + tY</code>, то располагаемый доход <code>Y_d = (1−t)Y − T₀</code>, и мультипликатор уменьшается:</p>
+      <div class="formula">
+        $$\boxed{\,m_a \;=\; \dfrac{1}{1 - c(1 - t) + m}\,}$$
+        <div class="where">
+          <ul>
+            <li><code>c = MPC</code>;</li>
+            <li><code>t</code> — предельная ставка подоходного налога;</li>
+            <li><code>m = MPM</code> — предельная склонность к импорту.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Каждое из «утечек» (сбережение, налог, импорт) гасит мультипликативный эффект.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mult-g" data-keys="мультипликатор государственных расходов сбалансированного бюджета хаавельмо">
+    <div class="topic-head"><h3>6.13 Мультипликатор государственных расходов и его виды</h3><span class="badge">m_G</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Простой мультипликатор гос. расходов</h4>
+      <div class="formula">
+        $$m_G \;=\; \dfrac{\Delta Y}{\Delta G} \;=\; \dfrac{1}{1 - MPC}$$
+      </div>
+      <h4>С учётом пропорциональных налогов</h4>
+      <div class="formula">
+        $$m_G \;=\; \dfrac{1}{1 - c(1 - t) + m}$$
+      </div>
+      <h4>Мультипликатор сбалансированного бюджета (теорема Хаавельмо)</h4>
+      <div class="formula">
+        $$m_{G+T} \;=\; m_G + m_T \;=\; \dfrac{1}{1-c} + \dfrac{-c}{1-c} \;=\; 1$$
+      </div>
+      <p>Равное увеличение G и T (бюджет сбалансирован) увеличивает Y ровно на ту же сумму, на которую выросло G.</p>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        m<sub>G</sub> &gt; |m<sub>T</sub>|: государственные расходы влияют на AD напрямую, а налоги — только через MPC.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mult-t" data-keys="налоговый мультипликатор виды формула">
+    <div class="topic-head"><h3>6.14 Налоговый мультипликатор и его виды</h3><span class="badge">m_T</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Аккордный налог</h4>
+      <div class="formula">
+        $$m_T \;=\; \dfrac{\Delta Y}{\Delta T} \;=\; -\dfrac{MPC}{1 - MPC}$$
+      </div>
+      <h4>Пропорциональный налог</h4>
+      <div class="formula">
+        $$m_T \;=\; -\dfrac{c}{1 - c(1-t) + m}$$
+      </div>
+      <p>Знак «−» отражает обратное влияние: рост налогов снижает Y. Сила воздействия меньше, чем у G, потому что часть прироста Yd идёт на сбережения (1 − MPC).</p>
+      <h4>Пример</h4>
+      <p>MPC = 0.75. m<sub>G</sub> = 4; m<sub>T</sub> = −3. Если ΔG = 100, то ΔY = +400; если ΔT = +100, то ΔY = −300.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-paradox" data-keys="парадокс бережливости paradox of thrift">
+    <div class="topic-head"><h3>6.15 Парадокс бережливости</h3><span class="badge">paradox</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Парадокс бережливости</b> — попытка домохозяйств увеличить сбережения может привести к сокращению совокупных сбережений и падению равновесного дохода.</div>
+      <h4>Логика</h4>
+      <ol class="steps">
+        <li>Все хотят сберегать больше → автономное сбережение ↑ (или MPC↓);</li>
+        <li>Потребление падает → AE падает → Y падает (через мультипликатор);</li>
+        <li>В равновесии S = I, а I задано. Значит, итоговое S не выросло;</li>
+        <li>Зато упал Y → реально сбережений столько же, но при меньшем доходе и большей безработице.</li>
+      </ol>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Парадокс работает в условиях недогрузки экономики и фиксированных инвестиций. В классической модели с гибкими ценами рост сбережений → r↓ → I↑, и парадокса нет.
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ VII — ДЕНЬГИ И БАНКИ ===================== -->
+<section class="section" id="s7">
+  <h2 class="section-title"><span class="ico">VII</span> Деньги, банковская система</h2>
+
+  <article class="topic" id="t-magg" data-keys="денежные агрегаты m0 m1 m2 m3">
+    <div class="topic-head"><h3>7.1 Основные денежные агрегаты</h3><span class="badge">M0–M3</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Денежные агрегаты</b> — группировки денежной массы по убыванию ликвидности.</div>
+      <table>
+        <tr><th>Агрегат</th><th>Состав</th><th>Ликвидность</th></tr>
+        <tr><td><b>M0</b></td><td>Наличные деньги в обращении (вне банковской системы)</td><td>Максимальная</td></tr>
+        <tr><td><b>M1</b></td><td>M0 + текущие (расчётные) счета и депозиты до востребования</td><td>Высокая</td></tr>
+        <tr><td><b>M2</b></td><td>M1 + срочные сберегательные депозиты в нац. валюте</td><td>Средняя</td></tr>
+        <tr><td><b>M3</b></td><td>M2 + крупные срочные депозиты, депозиты в валюте, гособлигации</td><td>Низкая</td></tr>
+      </table>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Каждый следующий агрегат включает все предыдущие плюс менее ликвидные активы. Базовый показатель «денежной массы» в РФ — M2.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mb" data-keys="монетарная база денежная масса отличие base">
+    <div class="topic-head"><h3>7.2 Монетарная база и денежная масса</h3><span class="badge">MB vs M</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def">
+        <p><b>Монетарная база (MB, «деньги повышенной мощности», H)</b> — обязательства Центрального банка: наличные в обращении + резервы коммерческих банков на счетах в ЦБ.</p>
+        <p><b>Денежная масса (M)</b> — наличные в обращении + депозиты коммерческих банков (M1 или M2).</p>
+      </div>
+      <div class="formula">
+        $$MB \;=\; C + R \quad (\text{C — наличные, R — резервы})$$
+        $$M \;=\; C + D \quad (\text{D — депозиты})$$
+        $$\boxed{\,M \;=\; m_m \cdot MB\,}$$
+      </div>
+      <h4>Чем отличаются</h4>
+      <ul>
+        <li>MB создаёт ЦБ; M создаётся системой коммерческих банков через кредитную мультипликацию;</li>
+        <li>MB ≤ M, потому что m<sub>m</sub> &gt; 1;</li>
+        <li>ЦБ контролирует MB напрямую, а M — лишь через инструменты политики (повлиять на m<sub>m</sub> и MB).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-md" data-keys="спрос на деньги виды трансакционный спекулятивный кейнс">
+    <div class="topic-head"><h3>7.3 Спрос на деньги и его виды</h3><span class="badge">L(Y, r)</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Спрос на деньги</b> — желание экономических агентов держать активы именно в денежной (ликвидной) форме.</div>
+      <h4>Три мотива по Кейнсу</h4>
+      <ul>
+        <li><b>Трансакционный:</b> деньги для текущих сделок (растёт с Y);</li>
+        <li><b>Предосторожности:</b> резерв на непредвиденные расходы (растёт с Y);</li>
+        <li><b>Спекулятивный:</b> деньги как альтернатива облигациям (убывает с r).</li>
+      </ul>
+      <div class="formula">
+        $$\dfrac{M^d}{P} \;=\; L(Y, r) \;=\; k Y - h r$$
+        <div class="where"><code>k</code> — чувствительность к доходу; <code>h</code> — к ставке.</div>
+      </div>
+      <h4>Уравнение количественной теории</h4>
+      <div class="formula">
+        $$M\cdot V \;=\; P\cdot Y$$
+        <div class="where"><code>V</code> — скорость обращения денег.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-md-fact" data-keys="факторы спроса на деньги">
+    <div class="topic-head"><h3>7.4 Факторы спроса на деньги</h3><span class="badge">factors</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Фактор</th><th>Влияние на M^d</th><th>Канал</th></tr>
+        <tr><td>Реальный доход Y</td><td>↑</td><td>Больше сделок</td></tr>
+        <tr><td>Уровень цен P</td><td>↑ (номинальный)</td><td>Та же сделка дороже</td></tr>
+        <tr><td>Ставка процента r</td><td>↓</td><td>Альтерн. стоимость хранения денег</td></tr>
+        <tr><td>Финансовые инновации (карты)</td><td>↓</td><td>Меньше потребность в наличных</td></tr>
+        <tr><td>Ожидаемая инфляция</td><td>↓ (реальный)</td><td>Бегство в активы</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="topic" id="t-ms" data-keys="модель денежного предложения">
+    <div class="topic-head"><h3>7.5 Модель денежного предложения</h3><span class="badge">M^s</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$M^s \;=\; m_m \cdot MB$$
+        $$m_m \;=\; \dfrac{cr + 1}{cr + rr + er}$$
+        <div class="where">
+          <ul>
+            <li><code>cr = C/D</code> — коэффициент «наличность–депозиты»;</li>
+            <li><code>rr</code> — норма обязательных резервов;</li>
+            <li><code>er</code> — норма избыточных резервов.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Денежное предложение зависит от трёх агентов: ЦБ (контролирует MB и rr), коммерческих банков (er) и публики (cr).</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-money-eq" data-keys="равновесие денежном рынке ставка процента">
+    <div class="topic-head"><h3>7.6 Равновесие на денежном рынке</h3><span class="badge">M^d = M^s</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Равновесие на денежном рынке</b> — сочетание ставки процента r* и реального предложения денег M/P, при котором спрос равен предложению.</div>
+      <div class="formula">
+        $$\dfrac{M^s}{P} \;=\; L(Y, r^*)$$
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="220" x2="430" y2="220" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="220" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="425" y="240" font-size="11" fill="#1f4e79">M/P</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">r</text>
+          <line x1="280" y1="220" x2="280" y2="20" stroke="#3a8245" stroke-width="2.5"/>
+          <text x="285" y="35" font-size="11" fill="#3a8245">M^s</text>
+          <path d="M70,40 Q 200,90 410,200" stroke="#8b1e3f" stroke-width="2.5" fill="none"/>
+          <text x="370" y="180" font-size="11" fill="#8b1e3f">M^d</text>
+          <circle cx="280" cy="121" r="4" fill="#b07d2f"/>
+          <text x="285" y="116" font-size="11" fill="#b07d2f" font-weight="700">E (r*, M*)</text>
+          <line x1="280" y1="121" x2="50" y2="121" stroke="#b07d2f" stroke-dasharray="2 2"/>
+          <text x="20" y="125" font-size="10" fill="#b07d2f">r*</text>
+        </svg>
+        <div class="caption">Равновесие денежного рынка: ставка r* устанавливается на пересечении вертикального предложения M^s и убывающего спроса M^d.</div>
+      </div>
+      <h4>Сдвиги</h4>
+      <ul>
+        <li><b>M↑</b> → M^s →, r↓;</li>
+        <li><b>Y↑</b> → M^d →, r↑;</li>
+        <li><b>P↑</b> → реальное M^s ←, r↑.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-banks" data-keys="банковская система центральный коммерческий банк двухуровневая">
+    <div class="topic-head"><h3>7.7 Банковская система. Центральный банк и коммерческие банки</h3><span class="badge">2-tier</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Банковская система</b> — двухуровневая структура: на верхнем уровне — Центральный банк (эмиссия, регулирование), на нижнем — коммерческие банки и НКО (привлечение депозитов, выдача кредитов).</div>
+      <table>
+        <tr><th>Уровень</th><th>Институт</th><th>Функции</th></tr>
+        <tr><td>I</td><td>Центральный банк</td><td>Эмиссия, банк банков, банк правительства, регулятор, валютный контроль</td></tr>
+        <tr><td>II</td><td>Коммерческие банки</td><td>Депозиты, кредиты, расчёты, инвестиции</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="topic" id="t-cb-tasks" data-keys="задачи центрального банка коммерческих банков функции">
+    <div class="topic-head"><h3>7.8 Основные задачи ЦБ и коммерческих банков</h3><span class="badge">tasks</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="compare">
+        <div>
+          <h4>Центральный банк</h4>
+          <ul>
+            <li>Поддержание стабильности цен (таргетирование инфляции);</li>
+            <li>Эмиссия наличных денег;</li>
+            <li>Регулирование банковского сектора;</li>
+            <li>Кредитор последней инстанции;</li>
+            <li>Управление золотовалютными резервами;</li>
+            <li>Управление валютным курсом (если режим не плавающий);</li>
+            <li>Платёжная система.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Коммерческие банки</h4>
+          <ul>
+            <li>Привлечение свободных средств населения и фирм;</li>
+            <li>Кредитование экономики;</li>
+            <li>Расчётно-кассовое обслуживание;</li>
+            <li>Операции с ценными бумагами;</li>
+            <li>Валютные операции;</li>
+            <li>Финансовое посредничество (трансформация сроков и рисков).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-reserves" data-keys="банковские резервы обязательные избыточные излишние">
+    <div class="topic-head"><h3>7.9 Банковские резервы: обязательные и избыточные</h3><span class="badge">RR / ER</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def">
+        <p><b>Обязательные резервы (RR)</b> — часть привлечённых средств, которую банк обязан хранить на счёте ЦБ или в кассе по нормативу <code>rr</code>.</p>
+        <p><b>Избыточные (излишние) резервы (ER)</b> — часть резервов сверх обязательной нормы, которую банк держит добровольно (для ликвидности, страх кризиса).</p>
+      </div>
+      <div class="formula">
+        $$R \;=\; RR + ER \;=\; rr\cdot D + ER$$
+      </div>
+      <p>Чем больше избыточные резервы, тем меньше денежный мультипликатор и тем слабее эффект от увеличения MB.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-bm" data-keys="банковский денежный мультипликатор">
+    <div class="topic-head"><h3>7.10 Банковский и денежный мультипликаторы</h3><span class="badge">m_b, m_m</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Банковский (депозитный) мультипликатор</h4>
+      <div class="formula">
+        $$\boxed{\,m_b \;=\; \dfrac{1}{rr}\,}$$
+        <div class="where">Показывает, во сколько раз система может увеличить депозиты при увеличении резервов на 1 (если cr = 0, er = 0).</div>
+      </div>
+      <h4>Денежный мультипликатор</h4>
+      <div class="formula">
+        $$\boxed{\,m_m \;=\; \dfrac{cr + 1}{cr + rr + er}\,}$$
+        <div class="where">Связывает денежную базу и денежную массу: <code>M = m_m · MB</code>.</div>
+      </div>
+      <h4>Влияние на денежную массу</h4>
+      <ul>
+        <li>rr↑ → m<sub>m</sub>↓ → M↓;</li>
+        <li>cr↑ (публика забирает наличные) → m<sub>m</sub>↓;</li>
+        <li>er↑ (банки страхуются) → m<sub>m</sub>↓.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-credit" data-keys="кредитная эмиссия мультипликация банковский">
+    <div class="topic-head"><h3>7.11 Кредитная мультипликация (эмиссия)</h3><span class="badge">credit</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Депозит D₀ в банк A → банк оставляет rr·D₀ как RR, выдаёт (1−rr)·D₀ как кредит. Кредит снова попадает на счёт в банк B → новый депозит, новый кредит и т.д.</p>
+      <div class="formula">
+        $$\Delta D \;=\; D_0 \cdot \big(1 + (1-rr) + (1-rr)^2 + \ldots\big) \;=\; \dfrac{D_0}{rr}$$
+      </div>
+      <table>
+        <tr><th>Шаг</th><th>Депозит</th><th>RR</th><th>Кредит</th></tr>
+        <tr><td>1 (Банк A)</td><td>1000</td><td>100</td><td>900</td></tr>
+        <tr><td>2 (Банк B)</td><td>900</td><td>90</td><td>810</td></tr>
+        <tr><td>3 (Банк C)</td><td>810</td><td>81</td><td>729</td></tr>
+        <tr><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+        <tr><td><b>Итого</b></td><td><b>10 000</b></td><td><b>1000</b></td><td><b>9000</b></td></tr>
+      </table>
+      <p>При rr = 10% депозиты системы вырастают в <b>1/0.1 = 10</b> раз.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mm-effect" data-keys="влияние денежного мультипликатора на денежную массу значение">
+    <div class="topic-head"><h3>7.12 Значение денежного мультипликатора и его влияние на M</h3><span class="badge">m_m</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Денежный мультипликатор связывает действия ЦБ с фактическим объёмом денег в экономике. Изменение MB на ΔMB меняет M на m<sub>m</sub>·ΔMB.</p>
+      <div class="formula">
+        $$\Delta M \;=\; m_m \cdot \Delta MB$$
+      </div>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        В условиях кризиса m<sub>m</sub> резко падает: банки увеличивают er, публика — cr. ЦБ вынужден гораздо сильнее наращивать MB, чтобы поддержать M.
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ VIII — МОНЕТАРНАЯ ПОЛИТИКА ===================== -->
+<section class="section" id="s8">
+  <h2 class="section-title"><span class="ico">VIII</span> Монетарная (денежно-кредитная) политика</h2>
+
+  <article class="topic" id="t-mp-goals" data-keys="цели монетарной политики ценовая стабильность">
+    <div class="topic-head"><h3>8.1 Цели и инструменты монетарной политики</h3><span class="badge">goals</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Монетарная (денежно-кредитная) политика</b> — действия ЦБ по управлению количеством денег, ставками и кредитом для достижения макроэкономических целей.</div>
+      <h4>Цели</h4>
+      <ul>
+        <li>Ценовая стабильность (низкая и предсказуемая инфляция);</li>
+        <li>Полная занятость (Y = Y*);</li>
+        <li>Устойчивый экономический рост;</li>
+        <li>Стабильность валютного курса;</li>
+        <li>Финансовая стабильность.</li>
+      </ul>
+      <h4>Инструменты (см. 8.2)</h4>
+      <ul>
+        <li>Норма обязательных резервов;</li>
+        <li>Учётная ставка / ставка рефинансирования / ключевая ставка;</li>
+        <li>Операции на открытом рынке;</li>
+        <li>Валютные интервенции;</li>
+        <li>Прочие (forward guidance, QE, нормативы ликвидности).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mp-tools" data-keys="инструменты денежной политики ставка резервы открытый рынок">
+    <div class="topic-head"><h3>8.2 Инструменты денежной политики</h3><span class="badge">tools</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Инструмент</th><th>Действие при экспансии</th><th>Действие при рестрикции</th></tr>
+        <tr><td>Норма обязательных резервов (rr)</td><td>↓</td><td>↑</td></tr>
+        <tr><td>Учётная (ключевая) ставка</td><td>↓</td><td>↑</td></tr>
+        <tr><td>Операции на открытом рынке</td><td>Покупка облигаций</td><td>Продажа облигаций</td></tr>
+        <tr><td>Валютные интервенции</td><td>Покупка валюты (для смягчения курса)</td><td>Продажа валюты</td></tr>
+        <tr><td>Forward guidance</td><td>Сигнал о низких ставках</td><td>Сигнал о повышении</td></tr>
+      </table>
+      <h4>Логика «открытого рынка»</h4>
+      <p>ЦБ покупает гособлигации у банков → платит резервами → MB↑ → через мультипликатор M↑ → r↓.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mp-types" data-keys="виды монетарной политики экспансионистская рестриктивная стимулирующая сдерживающая">
+    <div class="topic-head"><h3>8.3 Виды монетарной политики</h3><span class="badge">types</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="compare">
+        <div>
+          <h4>Стимулирующая (экспансионистская, «дешёвых денег»)</h4>
+          <ul>
+            <li>Цель — борьба с рецессией;</li>
+            <li>M↑, r↓ → I↑, C↑ → AD →;</li>
+            <li>Опасность — инфляция.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Сдерживающая (рестриктивная, «дорогих денег»)</h4>
+          <ul>
+            <li>Цель — борьба с инфляцией/перегревом;</li>
+            <li>M↓, r↑ → I↓, C↓ → AD ←;</li>
+            <li>Опасность — спад и безработица.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mp-trans" data-keys="передаточный механизм монетарной политики каналы">
+    <div class="topic-head"><h3>8.4 Передаточный механизм монетарной политики</h3><span class="badge">channels</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Передаточный механизм</b> — цепочка, по которой действия ЦБ доходят до реального сектора.</div>
+      <h4>Каналы</h4>
+      <ol class="steps">
+        <li><b>Процентный:</b> M↑ → r↓ → I↑, C↑ → AD↑ → Y↑;</li>
+        <li><b>Кредитный:</b> M↑ → доступность кредитов↑ → расходы↑;</li>
+        <li><b>Валютный:</b> r↓ → отток капитала → e↓ → NX↑;</li>
+        <li><b>Богатства:</b> r↓ → цены активов↑ → C↑;</li>
+        <li><b>Ожиданий:</b> сигнал ЦБ → ожидания инфляции и спроса.</li>
+      </ol>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Передаточный механизм длинный: лаги воздействия монетарной политики 6–18 месяцев. Это порождает риск процикличности.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mp-targets" data-keys="конечные промежуточные цели монетарной политики тактические">
+    <div class="topic-head"><h3>8.5 Конечные и промежуточные цели монетарной политики</h3><span class="badge">targets</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Уровень целей</th><th>Примеры</th><th>Пояснение</th></tr>
+        <tr><td><b>Конечные</b></td><td>Инфляция, Y, занятость</td><td>То, ради чего проводится политика</td></tr>
+        <tr><td><b>Промежуточные</b></td><td>Денежная масса (M2), валютный курс, инфляц. ожидания</td><td>Контролируемы и связаны с конечными</td></tr>
+        <tr><td><b>Тактические (операционные)</b></td><td>Резервы банков, ставки межбанка, ключевая ставка</td><td>Меняются ежедневно</td></tr>
+      </table>
+      <p>ЦБ воздействует на тактические цели, ожидая, что через промежуточные они приведут к достижению конечных.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mp-flex" data-keys="гибкая жесткая монетарная политика">
+    <div class="topic-head"><h3>8.6 Гибкая и жёсткая монетарная политика</h3><span class="badge">flex / rigid</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="compare">
+        <div>
+          <h4>Гибкая (таргетирование ставки)</h4>
+          <p>ЦБ держит фиксированную ставку r̄, позволяя M подстраиваться под спрос на деньги. На графике LM <b>горизонтальна</b>.</p>
+        </div>
+        <div>
+          <h4>Жёсткая (таргетирование M)</h4>
+          <p>ЦБ держит фиксированное M̄, позволяя r определяться рынком. На графике LM <b>вертикальна</b>.</p>
+        </div>
+      </div>
+      <h4>Когда что эффективно</h4>
+      <ul>
+        <li>Шоки на товарном рынке (IS): жёсткая политика лучше — стабилизирует Y;</li>
+        <li>Шоки на денежном рынке (LM): гибкая лучше — стабилизирует Y, гасит шок ставкой.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ IX — ФИСКАЛЬНАЯ ПОЛИТИКА ===================== -->
+<section class="section" id="s9">
+  <h2 class="section-title"><span class="ico">IX</span> Бюджетно-налоговая (фискальная) политика</h2>
+
+  <article class="topic" id="t-fp-goals" data-keys="цели бюджетно налоговой политики краткосрочный долгосрочный">
+    <div class="topic-head"><h3>9.1 Цели и средства бюджетно-налоговой политики (SR / LR)</h3><span class="badge">goals</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Бюджетно-налоговая (фискальная) политика</b> — манипулирование государственными доходами (T) и расходами (G) для воздействия на совокупный спрос, занятость и распределение доходов.</div>
+      <div class="compare">
+        <div>
+          <h4>Краткосрочные цели</h4>
+          <ul>
+            <li>Сглаживание циклических колебаний;</li>
+            <li>Поддержание занятости;</li>
+            <li>Стабилизация AD.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Долгосрочные цели</h4>
+          <ul>
+            <li>Стимулирование экономического роста;</li>
+            <li>Перераспределение доходов и социальная справедливость;</li>
+            <li>Финансирование общественных благ;</li>
+            <li>Стабильность государственных финансов.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Средства</h4>
+      <ul>
+        <li>Налоги (ставки, льготы, базы);</li>
+        <li>Государственные расходы (закупки, инвестиции, трансферты);</li>
+        <li>Субсидии и трансферты;</li>
+        <li>Долговое финансирование.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fp-disc" data-keys="дискреционная фискальная политика инструменты">
+    <div class="topic-head"><h3>9.2 Дискреционная фискальная политика и её инструменты</h3><span class="badge">discr.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Дискреционная фискальная политика</b> — целенаправленное изменение G и T правительством для воздействия на экономику (требует решений и законодательных актов).</div>
+      <h4>Инструменты</h4>
+      <ul>
+        <li>Изменение ставок налогов;</li>
+        <li>Изменение объёмов государственных закупок;</li>
+        <li>Изменение трансфертных программ;</li>
+        <li>Целевые государственные инвестиции и инфраструктурные проекты.</li>
+      </ul>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Дискреционная политика страдает от <b>лагов</b>: распознавания, принятия решения, действия. На практике может быть процикличной.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fp-auto" data-keys="недискреционная автоматические стабилизаторы фискальной политики">
+    <div class="topic-head"><h3>9.3 Недискреционная фискальная политика и её инструменты</h3><span class="badge">auto stabilizers</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Недискреционная (автоматическая) фискальная политика</b> — действие <b>встроенных стабилизаторов</b>, которые меняют T и G с фазой цикла без специальных решений.</div>
+      <h4>Встроенные стабилизаторы</h4>
+      <ul>
+        <li><b>Прогрессивный подоходный налог</b>: при росте Y налоговая нагрузка растёт быстрее, тормозя AD;</li>
+        <li><b>Пособия по безработице</b>: при росте безработицы расходы автоматически растут;</li>
+        <li><b>Программы социальной поддержки</b>;</li>
+        <li><b>Налог на прибыль корпораций</b>: чувствителен к фазе цикла.</li>
+      </ul>
+      <p>Эти механизмы работают <b>сразу</b>, без лагов, и сглаживают цикл.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fp-exp" data-keys="стимулирующая фискальная экспансия">
+    <div class="topic-head"><h3>9.4 Стимулирующая фискальная политика (экспансия)</h3><span class="badge">expansion</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Стимулирующая фиск. политика</b> применяется в условиях рецессионного разрыва.</div>
+      <h4>Меры</h4>
+      <ul>
+        <li>Рост государственных закупок (ΔG &gt; 0);</li>
+        <li>Снижение налогов (ΔT &lt; 0);</li>
+        <li>Рост трансфертов (ΔTR &gt; 0).</li>
+      </ul>
+      <h4>Эффект</h4>
+      <div class="formula">
+        $$\Delta Y \;=\; m_G \cdot \Delta G + m_T \cdot \Delta T + m_{TR}\cdot \Delta TR$$
+      </div>
+      <p>Прямой эффект: AD →. Побочный: рост дефицита бюджета и государственного долга.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fp-rest" data-keys="сдерживающая фискальная рестрикция">
+    <div class="topic-head"><h3>9.5 Сдерживающая фискальная политика (рестрикция)</h3><span class="badge">restriction</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Применяется в условиях инфляционного разрыва.</p>
+      <h4>Меры</h4>
+      <ul>
+        <li>Сокращение G;</li>
+        <li>Повышение налогов;</li>
+        <li>Снижение трансфертов;</li>
+        <li>Цель — сжать AD, ослабить инфляционное давление.</li>
+      </ul>
+      <p>Положительный побочный эффект — улучшение бюджета и снижение долга.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-budget" data-keys="государственный бюджет дефицит профицит">
+    <div class="topic-head"><h3>9.6 Государственный бюджет. Дефицит и профицит</h3><span class="badge">B = T − G</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Государственный бюджет</b> — основной финансовый план государства, форма образования и расходования его доходов.</div>
+      <div class="formula">
+        $$B \;=\; T - G - TR$$
+        <div class="where">B &gt; 0 — профицит; B &lt; 0 — дефицит; B = 0 — сбалансированный.</div>
+      </div>
+      <h4>Источники доходов</h4>
+      <ul>
+        <li>Налоговые поступления (НДС, налог на прибыль, НДФЛ, акцизы);</li>
+        <li>Неналоговые доходы (доходы от госсобственности, штрафы);</li>
+        <li>Доходы от внешнеэкономической деятельности.</li>
+      </ul>
+      <h4>Направления расходов</h4>
+      <ul>
+        <li>Социальная политика, образование, здравоохранение;</li>
+        <li>Оборона, безопасность;</li>
+        <li>Государственный долг;</li>
+        <li>Поддержка экономики и инфраструктура.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-budget-deficit" data-keys="виды бюджетного дефицита фактический структурный циклический">
+    <div class="topic-head"><h3>9.7 Виды бюджетного дефицита</h3><span class="badge">types</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <ul>
+        <li><b>Фактический</b> = T − G − TR при текущем Y;</li>
+        <li><b>Структурный</b> = тот же, рассчитанный при Y = Y* (вне зависимости от цикла);</li>
+        <li><b>Циклический</b> = фактический − структурный (отражает фазу цикла);</li>
+        <li><b>Первичный</b> = доходы − расходы без учёта процентов по госдолгу;</li>
+        <li><b>Активный (первичный) дефицит</b> и <b>пассивный</b> (вызванный обслуживанием долга);</li>
+        <li><b>Скрытый</b> (квазифискальные операции, ЦБ-кредитование).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-cyc-def" data-keys="циклический дефицит бюджета">
+    <div class="topic-head"><h3>9.8 Циклический дефицит государственного бюджета</h3><span class="badge">cycl.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Циклический дефицит</b> — часть бюджетного дефицита, вызванная фазой экономического цикла (а не структурным дисбалансом).</div>
+      <div class="formula">
+        $$B^{cycl} \;=\; B^{factual} - B^{struct}$$
+      </div>
+      <p>В рецессии: налоговые поступления падают, пособия растут → циклический дефицит. В подъёме: всё наоборот → циклический профицит.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-str-def" data-keys="структурный дефицит государственного бюджета">
+    <div class="topic-head"><h3>9.9 Структурный дефицит государственного бюджета</h3><span class="badge">struct.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Структурный дефицит</b> — дефицит, который имел бы место при экономике на уровне Y = Y* (полная занятость). Отражает «качество» бюджетной политики, очищенное от цикла.</div>
+      <p>Если структурный дефицит велик и хронический — проблема в дисбалансе доходов и расходов (а не в плохой конъюнктуре). Решение — пересмотр налоговой и расходной политики.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fin-def" data-keys="финансирование бюджетного дефицита сеньораж эмиссионное">
+    <div class="topic-head"><h3>9.10 Финансирование бюджетного дефицита. Сеньораж</h3><span class="badge">funding</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Способы финансирования</h4>
+      <table>
+        <tr><th>Способ</th><th>Тип</th><th>Последствия</th></tr>
+        <tr><td>Эмиссия денег (печатание)</td><td>Инфляционный</td><td>Рост M, инфляция, обесценивание долга</td></tr>
+        <tr><td>Внутренний госдолг (ОФЗ)</td><td>Неинфляционный</td><td>Рост r, эффект вытеснения I</td></tr>
+        <tr><td>Внешний долг</td><td>Неинфляционный (краткосрочно)</td><td>Валютный риск, отток дохода</td></tr>
+        <tr><td>Использование резервов / приватизация</td><td>Неинфляционный</td><td>Истощает активы</td></tr>
+      </table>
+      <h4>Сеньораж</h4>
+      <div class="def"><b>Сеньораж (S<sub>g</sub>)</b> — доход государства от эмиссии денег: разница между номинальной стоимостью выпущенных денег и затратами на их выпуск.</div>
+      <div class="formula">
+        $$S_g \;\approx\; \dfrac{\Delta M}{P} \;=\; \pi \cdot \dfrac{M}{P}$$
+        <div class="where">В долгосроке сеньораж равен «инфляционному налогу» — обесценивание реальных денежных остатков населения.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-debt" data-keys="внешний долг государства">
+    <div class="topic-head"><h3>9.11 Внешний долг государства</h3><span class="badge">external debt</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Внешний государственный долг</b> — задолженность государства перед нерезидентами (иностранными правительствами, банками, организациями) в иностранной валюте.</div>
+      <h4>Последствия большого внешнего долга</h4>
+      <ul>
+        <li>Отток ресурсов на обслуживание (% и тело);</li>
+        <li>Снижение суверенного рейтинга, удорожание новых займов;</li>
+        <li>Валютные риски (рост обязательств при ослаблении нац. валюты);</li>
+        <li>Зависимость от иностранных кредиторов.</li>
+      </ul>
+      <p>Управление внешним долгом — реструктуризация, рефинансирование, конверсия (своп долга на акции).</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-laffer" data-keys="кривая лаффера laffer налоги доходы">
+    <div class="topic-head"><h3>9.12 Кривая Лаффера</h3><span class="badge">Laffer</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Кривая Лаффера</b> — графическое отображение зависимости налоговых поступлений T от налоговой ставки t. Имеет вид «горба»: при t = 0 поступлений нет; при t = 100% работать тоже бессмысленно — поступлений нет; есть оптимум t*.</div>
+      <div class="figure">
+        <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="200" x2="430" y2="200" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="200" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="425" y="220" font-size="11" fill="#1f4e79">t (%)</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">T (доход бюдж.)</text>
+          <path d="M50,200 Q 240,20 430,200" stroke="#8b1e3f" stroke-width="2.5" fill="none"/>
+          <line x1="240" y1="200" x2="240" y2="65" stroke="#999" stroke-dasharray="3 3"/>
+          <text x="245" y="60" font-size="10" fill="#b07d2f">t*</text>
+          <circle cx="240" cy="65" r="4" fill="#b07d2f"/>
+          <text x="160" y="190" font-size="10" fill="#666">«нормальная» зона</text>
+          <text x="280" y="190" font-size="10" fill="#666">«запретительная» зона</text>
+          <text x="55" y="195" font-size="10" fill="#666">0%</text>
+          <text x="420" y="195" font-size="10" fill="#666">100%</text>
+        </svg>
+        <div class="caption">Кривая Лаффера: поступления максимальны при некоторой оптимальной ставке t*.</div>
+      </div>
+      <h4>Логика</h4>
+      <p>При очень высоких ставках экономическая активность падает, теневая экономика растёт, налогооблагаемая база сжимается → поступления снижаются. Поэтому снижение ставки в «запретительной» зоне может <b>увеличить</b> поступления.</p>
+      <div class="callout error"><div class="label">⚠ Типичные ошибки</div>
+        Кривая описывает зависимость на длительном горизонте. В короткой перспективе снижение ставок почти всегда уменьшает поступления.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-tanzi" data-keys="эффект оливера танзи инфляция налоги">
+    <div class="topic-head"><h3>9.13 Эффект Оливера-Танзи</h3><span class="badge">Olivera-Tanzi</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Эффект Оливера-Танзи</b> — снижение реальных налоговых поступлений из-за <b>инфляции</b>: налоги начисляются «по факту», а уплачиваются позже, когда деньги уже обесценились.</div>
+      <p>Чем выше инфляция и чем длиннее лаг между начислением и уплатой — тем сильнее обесценивается T. В сочетании с инфляционным финансированием это создаёт порочный круг: дефицит → эмиссия → инфляция → реальный T↓ → больший дефицит.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ X — IS-LM ===================== -->
+<section class="section" id="s10">
+  <h2 class="section-title"><span class="ico">X</span> Модель IS-LM</h2>
+
+  <article class="topic" id="t-islm" data-keys="модель is lm макроэкономическое значение">
+    <div class="topic-head"><h3>10.1 Модель IS-LM и её макроэкономическое значение</h3><span class="badge">IS-LM</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Модель IS-LM (Хикса–Хансена)</b> — модель совместного равновесия товарного (IS) и денежного (LM) рынков. Показывает, как при заданном уровне цен формируются равновесные значения дохода Y и ставки r.</div>
+      <p>Модель — синтез классической и кейнсианской теорий. Используется для анализа влияния фискальной и монетарной политики.</p>
+      <h4>Значение</h4>
+      <ul>
+        <li>Связывает реальный сектор и денежный рынок;</li>
+        <li>Объясняет роль ставки процента в передаточном механизме;</li>
+        <li>Позволяет сравнить эффективность политик;</li>
+        <li>Является базой для модели AD-AS (на её основе выводится AD).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-islm-vars" data-keys="переменные уравнения is lm">
+    <div class="topic-head"><h3>10.2 Основные переменные и уравнения в модели IS-LM</h3><span class="badge">eqs</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Переменные</h4>
+      <ul>
+        <li><b>Y</b> — реальный выпуск (доход);</li>
+        <li><b>r</b> — реальная ставка процента;</li>
+        <li><b>P</b> — уровень цен (фиксирован в SR);</li>
+        <li><b>M</b> — номинальная денежная масса.</li>
+      </ul>
+      <h4>Товарный рынок (IS)</h4>
+      <div class="formula">
+        $$Y = C(Y - T) + I(r) + G$$
+        $$I = I_0 - d\cdot r$$
+        $$\boxed{\,Y = \dfrac{1}{1-c}\big[C_0 + I_0 - d r - cT + G\big]\,}$$
+      </div>
+      <h4>Денежный рынок (LM)</h4>
+      <div class="formula">
+        $$\dfrac{M}{P} = L(Y, r) = kY - hr$$
+        $$\boxed{\,r = \dfrac{kY - M/P}{h}\,}$$
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-is" data-keys="кривая is товарный рынок">
+    <div class="topic-head"><h3>10.3 Кривая IS</h3><span class="badge">IS</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Кривая IS</b> — геометрическое место точек (Y, r), при которых товарный рынок находится в равновесии: <b>I + G = S + T</b> (или <b>AE = Y</b>).</div>
+      <p>Имеет <b>отрицательный наклон</b>: r↑ → I↓ → AE↓ → Y↓.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-is-slope" data-keys="наклон сдвиги кривой is">
+    <div class="topic-head"><h3>10.4 Наклон и сдвиги кривой IS</h3><span class="badge">slope IS</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Наклон IS</h4>
+      <p>Чем чувствительнее инвестиции и NX к ставке (большее <code>d</code>), и чем больше мультипликатор (1/(1−c)), тем <b>положе</b> IS.</p>
+      <div class="formula">
+        $$\text{наклон IS} \;=\; -\,\dfrac{1 - c}{d}$$
+      </div>
+      <h4>Сдвиги IS</h4>
+      <table>
+        <tr><th>Изменение</th><th>Сдвиг IS</th></tr>
+        <tr><td>G↑, T↓, TR↑</td><td>→ вправо</td></tr>
+        <tr><td>G↓, T↑, TR↓</td><td>← влево</td></tr>
+        <tr><td>Рост автоном. инвестиций (I₀↑)</td><td>→ вправо</td></tr>
+        <tr><td>Рост автоном. потребления / экспорта</td><td>→ вправо</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="topic" id="t-is-sens" data-keys="чувствительность инвестиций чистого экспорта процентной ставке наклон">
+    <div class="topic-head"><h3>10.5 Чувствительность инвестиций и NX к ставке (наклон IS)</h3><span class="badge">d, n</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <ul>
+        <li><b>d велико</b> (I и NX сильно реагируют на r) → IS <b>пологая</b>;</li>
+        <li><b>d мало</b> (I неэластичны к ставке) → IS <b>крутая</b>;</li>
+        <li>Когда d → 0 (инвестиционная ловушка) — IS становится вертикальной.</li>
+      </ul>
+      <p>Эффективность монетарной политики: чем положе IS, тем больше ΔY при том же снижении r.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-lm" data-keys="кривая lm денежный рынок">
+    <div class="topic-head"><h3>10.6 Кривая LM</h3><span class="badge">LM</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Кривая LM</b> — геометрическое место точек (Y, r), при которых денежный рынок в равновесии: <b>M/P = L(Y, r)</b>.</div>
+      <p>Имеет <b>положительный наклон</b>: Y↑ → L<sup>d</sup>↑ → r↑ при фиксированном M.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-lm-slope" data-keys="наклон сдвиги кривой lm">
+    <div class="topic-head"><h3>10.7 Наклон и сдвиги кривой LM</h3><span class="badge">slope LM</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$\text{наклон LM} \;=\; \dfrac{k}{h}$$
+      </div>
+      <p>Чем больше k (чувствительность спроса на деньги к Y) и меньше h (чувствительность к r), тем <b>круче</b> LM.</p>
+      <h4>Сдвиги LM</h4>
+      <table>
+        <tr><th>Изменение</th><th>Сдвиг LM</th></tr>
+        <tr><td>M↑ (стим. мон. политика)</td><td>→ вправо (вниз)</td></tr>
+        <tr><td>M↓ (сдерж.)</td><td>← влево (вверх)</td></tr>
+        <tr><td>P↑</td><td>← (реальное M/P падает)</td></tr>
+        <tr><td>Изменение L(Y,r) (ожидания)</td><td>→ или ← в зависимости</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="topic" id="t-lm-sens" data-keys="чувствительность спроса на деньги ставке наклон lm">
+    <div class="topic-head"><h3>10.8 Чувствительность спроса на деньги к ставке (наклон LM)</h3><span class="badge">h</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <ul>
+        <li><b>h велико</b> (спрос на деньги сильно реагирует на r) → LM <b>пологая</b>;</li>
+        <li><b>h мало</b> → LM <b>крутая</b>;</li>
+        <li>h → ∞ (ликвидная ловушка) → LM <b>горизонтальна</b>;</li>
+        <li>h → 0 (классический случай) → LM <b>вертикальна</b>.</li>
+      </ul>
+      <p>Эффективность фискальной политики: чем положе LM, тем меньше эффект вытеснения и тем больше ΔY.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-islm-eq" data-keys="равновесие is lm товарный денежный рынок">
+    <div class="topic-head"><h3>10.9 Условия макроэкономического равновесия IS-LM</h3><span class="badge">eq.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Точка пересечения IS и LM задаёт пару (Y*, r*), при которой:</p>
+      <ul>
+        <li>На товарном рынке: <b>I + G = S + T</b>;</li>
+        <li>На денежном рынке: <b>M/P = L(Y, r)</b>.</li>
+      </ul>
+      <div class="figure">
+        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="240" x2="430" y2="240" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="50" y1="240" x2="50" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="425" y="258" font-size="11" fill="#1f4e79">Y</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">r</text>
+          <line x1="80" y1="60" x2="420" y2="220" stroke="#8b1e3f" stroke-width="2.5"/>
+          <text x="80" y="55" font-size="11" fill="#8b1e3f">IS</text>
+          <line x1="80" y1="220" x2="420" y2="60" stroke="#3a8245" stroke-width="2.5"/>
+          <text x="425" y="60" font-size="11" fill="#3a8245">LM</text>
+          <circle cx="250" cy="140" r="5" fill="#b07d2f"/>
+          <text x="258" y="135" font-size="11" fill="#b07d2f" font-weight="700">E (Y*, r*)</text>
+          <line x1="250" y1="140" x2="50" y2="140" stroke="#b07d2f" stroke-dasharray="2 2"/>
+          <line x1="250" y1="140" x2="250" y2="240" stroke="#b07d2f" stroke-dasharray="2 2"/>
+          <text x="20" y="144" font-size="10" fill="#b07d2f">r*</text>
+          <text x="246" y="255" font-size="10" fill="#b07d2f">Y*</text>
+        </svg>
+        <div class="caption">Совместное равновесие на товарном и денежном рынках.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-islm-fp-exp" data-keys="стимулирующая фискальная is lm">
+    <div class="topic-head"><h3>10.10 Стимулирующая фискальная политика в IS-LM</h3><span class="badge">G↑</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>ΔG &gt; 0 (или ΔT &lt; 0) → <b>IS сдвигается вправо</b>. Y растёт, r растёт.</p>
+      <ol class="steps">
+        <li>Прямой эффект: AE↑ → Y↑;</li>
+        <li>Вторичный эффект: Y↑ → L<sup>d</sup>↑ → r↑;</li>
+        <li>Эффект вытеснения: r↑ → I↓, NX↓ → часть прироста Y «съедается»;</li>
+        <li>Итог: Y↑, но меньше, чем в простом кейнсианском кресте.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="topic" id="t-islm-fp-rest" data-keys="сдерживающая фискальная is lm результаты">
+    <div class="topic-head"><h3>10.11 Результаты сдерживающей фискальной политики в IS-LM</h3><span class="badge">G↓</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>ΔG &lt; 0 (или ΔT &gt; 0) → <b>IS сдвигается влево</b>. Y и r снижаются.</p>
+      <ul>
+        <li>Снижение AE → Y↓;</li>
+        <li>Снижение L<sup>d</sup> → r↓;</li>
+        <li>Сокращение бюджетного дефицита, освобождение пространства для I (антивытеснение).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-islm-mp-exp" data-keys="стимулирующая монетарная is lm результаты">
+    <div class="topic-head"><h3>10.12 Стимулирующая монетарная политика в IS-LM</h3><span class="badge">M↑</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>ΔM &gt; 0 → <b>LM сдвигается вправо</b> (вниз). r↓, Y↑.</p>
+      <ol class="steps">
+        <li>M↑ → r↓ на денежном рынке;</li>
+        <li>r↓ → I↑, NX↑ (через ослабление валюты);</li>
+        <li>Y↑ через мультипликатор.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="topic" id="t-islm-mp-rest" data-keys="сдерживающая монетарная is lm результаты">
+    <div class="topic-head"><h3>10.13 Результаты сдерживающей монетарной политики в IS-LM</h3><span class="badge">M↓</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>ΔM &lt; 0 → <b>LM сдвигается влево</b>. r↑, Y↓. Сжатие AD ослабляет инфляционное давление, ценой временного спада и роста безработицы.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-fp-eff" data-keys="эффективность фискальной is lm">
+    <div class="topic-head"><h3>10.14 Эффективность фискальной политики в IS-LM</h3><span class="badge">FP eff.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Чем <b>положе LM</b> и <b>круче IS</b>, тем эффективнее фиск. политика (меньше эффект вытеснения).</p>
+      <ul>
+        <li><b>Ликвидная ловушка</b> (LM горизонтальна) → r не растёт → вытеснения нет → фиск. политика максимально эффективна;</li>
+        <li><b>Классический случай</b> (LM вертикальна) → весь прирост Y вытесняется → фиск. политика бесполезна.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-mp-eff" data-keys="эффективность монетарной is lm">
+    <div class="topic-head"><h3>10.15 Эффективность монетарной политики в IS-LM</h3><span class="badge">MP eff.</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Чем <b>круче LM</b> и <b>положе IS</b>, тем эффективнее мон. политика.</p>
+      <ul>
+        <li><b>Инвестиционная ловушка</b> (IS вертикальна) → ΔM не меняет Y → мон. политика бесполезна;</li>
+        <li><b>Ликвидная ловушка</b> (LM горизонтальна) → ΔM не снижает r → мон. политика бесполезна;</li>
+        <li>В обычной ситуации мон. политика особенно эффективна при крутой LM (низкая h).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-crowding" data-keys="эффект вытеснения crowding out фискальная">
+    <div class="topic-head"><h3>10.16 Эффект вытеснения и его последствия</h3><span class="badge">crowding out</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Эффект вытеснения</b> — сокращение частных инвестиций и/или NX из-за роста ставки процента, вызванного стимулирующей фискальной политикой.</div>
+      <ol class="steps">
+        <li>G↑ → IS вправо;</li>
+        <li>Y↑ → L<sup>d</sup>↑;</li>
+        <li>r↑ при неизменном M^s;</li>
+        <li>I↓, NX↓ → ΔY меньше, чем простой мультипликатор предполагал.</li>
+      </ol>
+      <h4>Последствия</h4>
+      <ul>
+        <li>Краткосрочно — снижение эффективности стимулирующей политики;</li>
+        <li>Долгосрочно — меньше I → меньше будущий капитал → ниже Y*;</li>
+        <li>Возможен «обратный» эффект (crowd-in), если госрасходы создают инфраструктуру, повышающую отдачу частных инвестиций.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-liq-trap" data-keys="ликвидная ловушка liquidity trap is lm">
+    <div class="topic-head"><h3>10.17 Ликвидная ловушка</h3><span class="badge">liquidity trap</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Ликвидная ловушка</b> — состояние, при котором ставка процента настолько низка, что спрос на деньги становится бесконечно эластичным по r: любое увеличение M «впитывается» в спекулятивный спрос, не снижая r.</div>
+      <p>На графике LM становится <b>горизонтальной</b>. Монетарная политика бессильна, фискальная — максимально эффективна (нет вытеснения).</p>
+      <p>Историч. примеры: США в 1930-е, Япония в 1990-2000-е, после 2008 глобально.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-inv-trap" data-keys="инвестиционная ловушка investment trap is lm">
+    <div class="topic-head"><h3>10.18 Инвестиционная ловушка</h3><span class="badge">investment trap</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Инвестиционная ловушка</b> — ситуация, когда инвестиции практически не реагируют на ставку процента (d → 0). Это может происходить из-за глубокого пессимизма бизнеса или краха ожиданий.</div>
+      <p>На графике <b>IS становится вертикальной</b>. Снижение ставки за счёт мон. экспансии не приводит к росту I и Y. В этом случае нужна фискальная политика — прямой подъём AE.</p>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        Если экономика одновременно в инвестиционной и ликвидной ловушке — единственный реальный инструмент это активная фискальная политика.
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ XI — ЭКОНОМИЧЕСКИЙ РОСТ И МОДЕЛЬ СОЛОУ ===================== -->
+<section class="section" id="s11">
+  <h2 class="section-title"><span class="ico">XI</span> Экономический рост. Модель Солоу</h2>
+
+  <article class="topic" id="t-growth" data-keys="экономический рост сущность факторы">
+    <div class="topic-head"><h3>11.1 Сущность экономического роста и его факторы</h3><span class="badge">growth</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Экономический рост</b> — устойчивое долгосрочное увеличение реального ВВП (или ВВП на душу населения) страны.</div>
+      <div class="formula">
+        $$g_Y \;=\; \dfrac{Y_t - Y_{t-1}}{Y_{t-1}}\cdot 100\%$$
+        $$g_y \;=\; g_Y - g_L \quad (\text{рост ВВП на душу})$$
+      </div>
+      <h4>Факторы роста</h4>
+      <ul>
+        <li><b>Факторы предложения:</b> труд (L), капитал (K), земля и природные ресурсы, технологии (A);</li>
+        <li><b>Факторы спроса:</b> уровень AD, поддерживающий полное использование ресурсов;</li>
+        <li><b>Факторы распределения:</b> эффективное использование ресурсов;</li>
+        <li><b>Институциональные:</b> права собственности, верховенство закона, конкурентная среда.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-growth-types" data-keys="экстенсивный интенсивный экономический рост">
+    <div class="topic-head"><h3>11.2 Экстенсивный и интенсивный экономический рост</h3><span class="badge">type</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="compare">
+        <div>
+          <h4>Экстенсивный</h4>
+          <p>Рост за счёт <b>увеличения количества</b> факторов: больше работников, больше капитала, больше земель.</p>
+          <ul>
+            <li>Производительность не растёт;</li>
+            <li>Истощение ресурсов;</li>
+            <li>Краткосрочно эффективен, долгосрочно ограничен.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Интенсивный</h4>
+          <p>Рост за счёт <b>повышения качества</b>: технологии, образование, эффективность управления, инновации.</p>
+          <ul>
+            <li>Производительность растёт;</li>
+            <li>Не имеет естественных пределов;</li>
+            <li>Основа современного развития.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-growth-stim" data-keys="методы стимулирования экономического роста">
+    <div class="topic-head"><h3>11.3 Методы стимулирования экономического роста</h3><span class="badge">policies</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <ul>
+        <li><b>Поощрение сбережений и инвестиций</b> (налог. льготы, низкая ставка) → выше k → выше Y/L;</li>
+        <li><b>Инвестиции в человеческий капитал</b> (образование, здравоохранение);</li>
+        <li><b>НИОКР и поддержка технологий</b> (гранты, патенты);</li>
+        <li><b>Открытость экономики</b> (торговля, ПИИ);</li>
+        <li><b>Институты</b>: защита собственности, борьба с коррупцией;</li>
+        <li><b>Стабильная макросреда</b>: низкая инфляция, предсказуемая политика;</li>
+        <li><b>Развитие инфраструктуры</b> (транспорт, энергетика, цифра).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-solow" data-keys="модель солоу основные факторы экономического роста">
+    <div class="topic-head"><h3>11.4 Модель Р. Солоу: основные положения и факторы роста</h3><span class="badge">Solow</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Модель Солоу–Свана</b> — неоклассическая модель долгосрочного экономического роста с экзогенным техническим прогрессом, основанная на производственной функции с убывающей предельной отдачей и постоянной отдачей от масштаба.</div>
+      <h4>Производственная функция</h4>
+      <div class="formula">
+        $$Y \;=\; F(K, L, A) \quad \text{(напр., Кобба–Дугласа: } Y = K^{\alpha} (AL)^{1-\alpha} \text{)}$$
+        $$\text{в расчёте на эфф. работника: } \quad y = f(k), \quad k = K/(AL), \; y = Y/(AL)$$
+      </div>
+      <h4>Уравнение динамики капитала</h4>
+      <div class="formula">
+        $$\boxed{\,\Delta k \;=\; s\cdot f(k) \;-\; (\delta + n + g)\cdot k\,}$$
+        <div class="where">
+          <ul>
+            <li><code>s</code> — норма сбережений;</li>
+            <li><code>δ</code> — норма выбытия (амортизации);</li>
+            <li><code>n</code> — темп роста населения;</li>
+            <li><code>g</code> — темп технологического прогресса;</li>
+            <li><code>k</code> — капиталовооружённость на эфф. работника.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Факторы роста по Солоу</h4>
+      <ul>
+        <li>Сбережения и инвестиции (s);</li>
+        <li>Рост рабочей силы (n);</li>
+        <li>Технологический прогресс (g) — единственный источник роста дохода на душу в LR.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-solow-k" data-keys="устойчивый уровень капиталовооруженности солоу k*">
+    <div class="topic-head"><h3>11.5 Устойчивый уровень капиталовооружённости (k*)</h3><span class="badge">k*</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Устойчивое (стационарное) состояние</b> — уровень k*, при котором капиталовооружённость не меняется (Δk = 0): инвестиции на эфф. работника равны выбытию.</div>
+      <div class="formula">
+        $$\boxed{\,s\cdot f(k^*) \;=\; (\delta + n + g)\cdot k^*\,}$$
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="240" x2="450" y2="240" stroke="#1f4e79" stroke-width="1.5"/>
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#1f4e79" stroke-width="1.5"/>
+          <text x="445" y="258" font-size="11" fill="#1f4e79">k</text>
+          <text x="35" y="20" font-size="11" fill="#1f4e79">y, i</text>
+          <!-- f(k) -->
+          <path d="M60,240 Q 200,80 450,40" stroke="#8b1e3f" stroke-width="2.5" fill="none"/>
+          <text x="425" y="55" font-size="11" fill="#8b1e3f">y = f(k)</text>
+          <!-- s f(k) -->
+          <path d="M60,240 Q 200,180 450,150" stroke="#3a8245" stroke-width="2.5" fill="none"/>
+          <text x="395" y="170" font-size="11" fill="#3a8245">s·f(k)</text>
+          <!-- (delta+n+g)k -->
+          <line x1="60" y1="240" x2="430" y2="40" stroke="#b07d2f" stroke-width="2"/>
+          <text x="380" y="55" font-size="11" fill="#b07d2f">(δ+n+g)·k</text>
+          <!-- k* point -->
+          <line x1="270" y1="240" x2="270" y2="166" stroke="#999" stroke-dasharray="3 3"/>
+          <circle cx="270" cy="166" r="4" fill="#1f4e79"/>
+          <text x="275" y="160" font-size="11" fill="#1f4e79" font-weight="700">k*</text>
+        </svg>
+        <div class="caption">Устойчивое равновесие в модели Солоу: пересечение кривой инвестиций и линии «требуемых» инвестиций.</div>
+      </div>
+      <p>Если k &lt; k* → Δk &gt; 0 (накопление); если k &gt; k* → Δk &lt; 0 (выбытие превышает инвестиции). Система самостоятельно сходится к k*.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-solow-s" data-keys="изменение нормы сбережений солоу">
+    <div class="topic-head"><h3>11.6 Влияние изменения нормы сбережений в модели Солоу</h3><span class="badge">s↑</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Рост s сдвигает кривую <code>s·f(k)</code> вверх → новое k* &gt; старого, новое y* &gt; старого.</p>
+      <h4>Эффекты</h4>
+      <ul>
+        <li><b>Уровень дохода</b> y* увеличивается;</li>
+        <li><b>Темп роста дохода на душу</b> в стационаре остаётся равным g (рост сбережений даёт <i>уровневый</i>, не <i>темповый</i> эффект);</li>
+        <li><b>Переходный период</b>: ускоренный рост y, постепенно затухающий до g.</li>
+      </ul>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        В модели Солоу политика стимулирования сбережений временно ускоряет рост, но не меняет долгосрочный темп — он определяется только g.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-solow-n" data-keys="рост населения солоу">
+    <div class="topic-head"><h3>11.7 Влияние роста населения в модели Солоу</h3><span class="badge">n↑</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Рост n увеличивает наклон линии <code>(δ+n+g)·k</code> → она поворачивается вверх → новое k* &lt; старого, y* &lt; старого.</p>
+      <h4>Следствия</h4>
+      <ul>
+        <li><b>Доход на душу падает</b>: на каждого работника приходится меньше капитала;</li>
+        <li><b>Совокупный Y растёт быстрее</b> (Y растёт темпом n+g вместо g);</li>
+        <li>Пример «мальтузианской» проблемы: чрезмерный рост населения «съедает» прирост капитала.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="topic" id="t-solow-g" data-keys="технологический прогресс солоу g">
+    <div class="topic-head"><h3>11.8 Влияние технологического прогресса в модели Солоу</h3><span class="badge">g↑</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Технологический прогресс — рост A (эффективности труда) с темпом g.</p>
+      <h4>Следствия</h4>
+      <ul>
+        <li>В стационарном состоянии <b>Y/L растёт темпом g</b> (а Y — темпом n+g);</li>
+        <li>Уровень y* (на эфф. работника) не меняется, но <b>фактический доход на работника растёт</b>;</li>
+        <li>Технический прогресс — единственный двигатель устойчивого роста доходов на душу в долгосрочном периоде.</li>
+      </ul>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Без g долгосрочный рост Y/L равен нулю — независимо от того, как страна сберегает.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-solow-yic" data-keys="уровень производства инвестиций потребления солоу">
+    <div class="topic-head"><h3>11.9 Уровень производства, инвестиций и потребления в модели Солоу</h3><span class="badge">y, i, c</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$y \;=\; f(k) \quad \text{(производство на эфф. работника)}$$
+        $$i \;=\; s\cdot f(k) \quad \text{(инвестиции)}$$
+        $$c \;=\; (1-s)\cdot f(k) \quad \text{(потребление)}$$
+      </div>
+      <p>В стационаре c* = (1−s)·f(k*). Поскольку k* зависит от s, потребление как функция s имеет максимум в точке «золотого правила» (см. 11.10).</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-phelps" data-keys="золотое правило фелпса солоу потребление">
+    <div class="topic-head"><h3>11.10 Золотое правило накопления Э. Фелпса</h3><span class="badge">Golden rule</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Золотое правило (Phelps, 1961)</b> — норма сбережений s<sub>g</sub>, при которой потребление в стационаре максимально.</div>
+      <div class="formula">
+        $$\dfrac{\partial c^*}{\partial k^*} = 0 \quad \Longrightarrow \quad \boxed{\,f'(k_g^*) \;=\; \delta + n + g\,}$$
+        <div class="where">Предельный продукт капитала равен темпу выбытия + темпу роста ресурсов.</div>
+      </div>
+      <h4>Интуиция</h4>
+      <p>До k<sub>g</sub>* доп. инвестиции дают больше выпуска, чем требуют для поддержания нового k → потребление растёт. После k<sub>g</sub>* — наоборот: «избыточный» капитал «съедает» больше, чем приносит → потребление падает.</p>
+      <h4>Динамическая неэффективность</h4>
+      <p>Если страна сберегает <b>больше</b> s<sub>g</sub> (k* &gt; k<sub>g</sub>*), уменьшение нормы сбережений увеличит потребление <b>как сейчас, так и в будущем</b> — это динамическая неэффективность.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== РАЗДЕЛ XII — ПЛАТЕЖНЫЙ БАЛАНС ===================== -->
+<section class="section" id="s12">
+  <h2 class="section-title"><span class="ico">XII</span> Платёжный баланс</h2>
+
+  <article class="topic" id="t-bop" data-keys="состав платежного баланса">
+    <div class="topic-head"><h3>12.1 Состав платёжного баланса</h3><span class="badge">BOP</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Платёжный баланс (Balance of Payments)</b> — статистический отчёт обо всех экономических операциях резидентов страны с нерезидентами за определённый период.</div>
+      <h4>Основные разделы (по методологии МВФ)</h4>
+      <ol class="steps">
+        <li><b>Счёт текущих операций (CA, Current Account):</b>
+          <ul>
+            <li>Торговый баланс (экспорт − импорт товаров);</li>
+            <li>Баланс услуг;</li>
+            <li>Первичные доходы (зарплаты, доходы от инвестиций — % и дивиденды);</li>
+            <li>Вторичные доходы (текущие трансферты).</li>
+          </ul>
+        </li>
+        <li><b>Счёт операций с капиталом (Capital Account):</b> капитальные трансферты, продажа/покупка непроизведённых нефинансовых активов (патенты, бренды).</li>
+        <li><b>Финансовый счёт (Financial Account):</b> прямые, портфельные и прочие инвестиции; резервные активы.</li>
+        <li><b>Чистые ошибки и пропуски</b> — статистическая корректировка.</li>
+      </ol>
+      <div class="formula">
+        $$CA + KA + FA + Errors \;=\; 0$$
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-bop-double" data-keys="принцип двойной записи статей платежного баланса">
+    <div class="topic-head"><h3>12.2 Принцип двойной записи статей платёжного баланса</h3><span class="badge">double entry</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Каждая операция регистрируется дважды: один раз — как кредит (+), другой — как дебет (−). Поэтому платёжный баланс <b>всегда сбалансирован</b> (CA + KA + FA = 0 с точностью до ошибок).</p>
+      <h4>Правило знаков</h4>
+      <table>
+        <tr><th>Кредит (+)</th><th>Дебет (−)</th></tr>
+        <tr><td>Экспорт товаров и услуг</td><td>Импорт товаров и услуг</td></tr>
+        <tr><td>Получение дохода из-за рубежа</td><td>Выплата дохода нерезидентам</td></tr>
+        <tr><td>Приток капитала (продажа активов нерез.)</td><td>Отток капитала (покупка активов за рубежом)</td></tr>
+        <tr><td>Уменьшение ЗВР</td><td>Увеличение ЗВР</td></tr>
+      </table>
+      <h4>Пример</h4>
+      <p>Российская фирма экспортировала товары на $100, получив средства на свой счёт в иностранном банке. Записи: <b>экспорт +$100</b> (кредит CA) и <b>прирост зарубежных активов −$100</b> (дебет FA). Баланс: 0.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-current" data-keys="счет текущих операций статьи">
+    <div class="topic-head"><h3>12.3 Счёт текущих операций и его статьи</h3><span class="badge">CA</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$CA \;=\; (Ex - Im) + S_{net} + NFI + TR_{net}$$
+        <div class="where">
+          <ul>
+            <li><code>Ex − Im</code> — торговый баланс товаров;</li>
+            <li><code>S<sub>net</sub></code> — баланс услуг (туризм, транспорт, фин. услуги);</li>
+            <li><code>NFI</code> — первичные доходы (% по облигациям, дивиденды, оплата труда);</li>
+            <li><code>TR<sub>net</sub></code> — вторичные доходы (трансферты, гум. помощь, пенсии за рубеж).</li>
+          </ul>
+        </div>
+      </div>
+      <p>CA &gt; 0 — страна <b>чистый кредитор мира</b> (экспортирует капитал). CA &lt; 0 — <b>чистый заёмщик</b>.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-capital" data-keys="счет операций с капиталом финансовых">
+    <div class="topic-head"><h3>12.4 Счёт операций с капиталом и финансовый счёт</h3><span class="badge">KA + FA</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <h4>Капитальный счёт (KA)</h4>
+      <ul>
+        <li>Капитальные трансферты (списание долгов, миграционные трансферты);</li>
+        <li>Покупка/продажа нефинансовых непроизведённых активов (патенты, лицензии, бренды).</li>
+      </ul>
+      <h4>Финансовый счёт (FA)</h4>
+      <ul>
+        <li><b>Прямые инвестиции</b> (≥10% акций; контроль над предприятием);</li>
+        <li><b>Портфельные инвестиции</b> (акции, облигации без контроля);</li>
+        <li><b>Прочие инвестиции</b> (займы, торговые кредиты, наличные и депозиты);</li>
+        <li><b>Резервные активы</b> ЦБ (изменение ЗВР).</li>
+      </ul>
+      <p>Положительное сальдо FA — приток капитала; отрицательное — отток.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-bop-link" data-keys="взаимосвязь счетов платежного баланса">
+    <div class="topic-head"><h3>12.5 Взаимосвязь счетов платёжного баланса</h3><span class="badge">CA + FA = 0</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="formula">
+        $$CA + KA + FA + \Delta R \;=\; 0$$
+        <div class="where"><code>ΔR</code> — изменение ЗВР (входит в FA по новой методологии).</div>
+      </div>
+      <p>Если у страны дефицит CA, он должен покрываться притоком капитала или сокращением резервов. Если профицит CA — страна вывозит капитал или накапливает резервы.</p>
+      <div class="callout important"><div class="label">⚑ Важно</div>
+        CA и FA отражают <b>две стороны</b> одной медали — обмен страны с миром реальными благами и финансовыми активами.
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t-bop-fin" data-keys="финансирование счета текущих операций">
+    <div class="topic-head"><h3>12.6 Финансирование счёта текущих операций</h3><span class="badge">CA financing</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Дефицит CA финансируется одним или несколькими способами:</p>
+      <ul>
+        <li><b>Приток прямых инвестиций</b> (наиболее «здоровый» способ);</li>
+        <li><b>Портфельные инвестиции</b> (более волатильны);</li>
+        <li><b>Внешние заимствования</b> правительства и фирм;</li>
+        <li><b>Сокращение ЗВР</b> ЦБ;</li>
+        <li><b>Списание/реструктуризация долгов</b> (через KA).</li>
+      </ul>
+      <p>Профицит CA — наоборот: накопление активов, инвестиции за рубеж, прирост ЗВР.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-zvr" data-keys="изменение золотовалютных резервов зврю">
+    <div class="topic-head"><h3>12.7 Изменение золотовалютных резервов (ЗВР)</h3><span class="badge">ΔR</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="def"><b>Золотовалютные резервы</b> — высоколиквидные иностранные активы Центрального банка: иностранная валюта, монетарное золото, СДР, резервная позиция в МВФ, инвалютные облигации.</div>
+      <h4>Назначение</h4>
+      <ul>
+        <li>Финансирование платёжного баланса в кризис;</li>
+        <li>Поддержание курса национальной валюты;</li>
+        <li>Гарант устойчивости финансовой системы.</li>
+      </ul>
+      <p><b>ΔR &gt; 0</b> (резервы растут) — записывается как дебет (страна «приобретает» иностранные активы). <b>ΔR &lt; 0</b> (тратятся) — кредит, источник финансирования дефицита.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-bop-defp" data-keys="дефицит профицит платежного баланса сальдо">
+    <div class="topic-head"><h3>12.8 Дефицит и профицит платёжного баланса</h3><span class="badge">def / surp</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <p>Поскольку BOP формально всегда равен нулю, под <b>дефицитом/профицитом BOP</b> часто понимают:</p>
+      <ul>
+        <li><b>Сальдо счёта текущих операций (CA)</b> — главный экономический ориентир;</li>
+        <li><b>Общее сальдо платёжного баланса</b> = CA + KA + FA (без резервов). Покрывается изменением ЗВР со знаком минус.</li>
+      </ul>
+      <p>В аналитике говорят: BOP в дефиците, если CA + KA + FA &lt; 0, и ЦБ вынужден продавать резервы. Наоборот — профицит, ЦБ накапливает резервы.</p>
+    </div>
+  </article>
+
+  <article class="topic" id="t-bop-defs" data-keys="активный пассивный дефицит платежного баланса">
+    <div class="topic-head"><h3>12.9 Активный (положительный) и пассивный (отрицательный) платёжный баланс</h3><span class="badge">+ / −</span><button class="toggle">▾</button></div>
+    <div class="topic-body">
+      <div class="compare">
+        <div>
+          <h4>Активное сальдо (профицит)</h4>
+          <ul>
+            <li>Страна больше экспортирует, чем импортирует;</li>
+            <li>Накапливаются ЗВР, нац. валюта укрепляется;</li>
+            <li>Долгосрочный риск — «голландская болезнь», переоценка валюты.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Пассивное сальдо (дефицит)</h4>
+          <ul>
+            <li>Импорт превышает экспорт;</li>
+            <li>Тратятся ЗВР, валюта обесценивается;</li>
+            <li>Возможно увеличение внешнего долга, валютный кризис.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout remember"><div class="label">★ Запомнить</div>
+        Не всякий дефицит «плох» (например, страна с быстрым ростом импортирует капитальные товары) и не всякий профицит «хорош» (может означать недопотребление).
+      </div>
+    </div>
+  </article>
+</section>
+
+</div>
+
+  </main>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<script>
+/* =========================================================
+   ИНТЕРАКТИВНАЯ ЛОГИКА УЧЕБНИКА
+   ========================================================= */
+
+/* ---- Тема (светлая / тёмная) ---- */
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('macro-theme');
+if (savedTheme) root.setAttribute('data-theme', savedTheme);
+themeBtn.addEventListener('click', () => {
+  const cur = root.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+  if (cur) root.setAttribute('data-theme', cur);
+  else root.removeAttribute('data-theme');
+  localStorage.setItem('macro-theme', cur);
+});
+
+/* ---- Сворачивание / разворачивание ---- */
+document.querySelectorAll('.topic .topic-head').forEach(head => {
+  head.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    head.parentElement.classList.toggle('collapsed');
+  });
+});
+
+/* Свернуть всё / развернуть всё */
+const collapseBtn = document.getElementById('collapseAll');
+let allCollapsed = false;
+collapseBtn.addEventListener('click', () => {
+  allCollapsed = !allCollapsed;
+  document.querySelectorAll('.topic').forEach(t => {
+    t.classList.toggle('collapsed', allCollapsed);
+  });
+});
+
+/* ---- Поиск с подсветкой ---- */
+const searchInput = document.getElementById('searchInput');
+const allTopics = Array.from(document.querySelectorAll('.topic'));
+const allSections = Array.from(document.querySelectorAll('.section'));
+
+function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+searchInput.addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  // снимаем старые подсветки
+  document.querySelectorAll('mark.search-hl').forEach(m => {
+    const tx = document.createTextNode(m.textContent);
+    m.parentNode.replaceChild(tx, m);
+  });
+
+  if (!q) {
+    allTopics.forEach(t => t.classList.remove('hidden'));
+    allSections.forEach(s => s.classList.remove('hidden'));
+    return;
+  }
+
+  const re = new RegExp(escapeRe(q), 'gi');
+
+  allTopics.forEach(t => {
+    const keys = (t.dataset.keys || '') + ' ' + t.textContent;
+    const matches = keys.toLowerCase().includes(q);
+    t.classList.toggle('hidden', !matches);
+
+    if (matches) {
+      // подсветим только в заголовке темы
+      const h3 = t.querySelector('h3');
+      if (h3 && q.length > 1) {
+        h3.innerHTML = h3.textContent.replace(re, m => `<mark class="search-hl">${m}</mark>`);
+      }
+    }
+  });
+
+  // прячем секции без видимых тем
+  allSections.forEach(s => {
+    const visible = s.querySelectorAll('.topic:not(.hidden)').length;
+    s.classList.toggle('hidden', visible === 0);
+  });
+});
+
+/* ---- Кнопка «наверх» ---- */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 400);
+});
+toTop.addEventListener('click', () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ---- Активная навигация (intersection observer) ---- */
+const navLinks = document.querySelectorAll('.nav a');
+const idToLink = new Map();
+navLinks.forEach(a => idToLink.set(a.getAttribute('href').slice(1), a));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    const link = idToLink.get(en.target.id);
+    if (!link) return;
+    if (en.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+}, {rootMargin: '-20% 0px -70% 0px', threshold: 0});
+
+document.querySelectorAll('.topic, .section').forEach(el => {
+  if (el.id) observer.observe(el);
+});
+
+/* ---- Мобильное меню ---- */
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+sidebar.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => sidebar.classList.remove('open'));
+});
+
+/* ---- Плавная подсветка только что выбранного якоря ---- */
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  const el = document.getElementById(id);
+  if (!el) return;
+  // если тема свёрнута — раскроем
+  if (el.classList && el.classList.contains('topic')) {
+    el.classList.remove('collapsed');
+  }
+  el.style.outline = '2px solid var(--accent)';
+  el.style.outlineOffset = '4px';
+  setTimeout(() => { el.style.outline = ''; el.style.outlineOffset = ''; }, 1500);
+});
+</script>
+
+</body>
+</html>
